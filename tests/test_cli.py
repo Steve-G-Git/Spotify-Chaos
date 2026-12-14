@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, datetime
+from pathlib import Path
 from unittest.mock import patch
 
 from spotify_chaos import cli
@@ -43,7 +44,7 @@ def test_scheduled_cli_uses_project_python_and_logs_verified_result(tmp_path, mo
 
     curation = "private/playlist-curation.public-labeled.toml"
     target = "2026-11-23"
-    target_args = ["--target-date", target, "--curation", curation]
+    target_args = ["--target-date", target, "--curation", str(Path(curation))]
     policy_args = [
         "--depth",
         "3",
