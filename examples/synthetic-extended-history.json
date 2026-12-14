@@ -1,0 +1,16 @@
+[
+  {
+    "ts": "2020-02-29T12:30:00Z",
+    "ms_played": 180000,
+    "master_metadata_track_name": "SYNTHETIC Example Track A",
+    "master_metadata_album_artist_name": "SYNTHETIC Example Artist A",
+    "spotify_track_uri": null
+  },
+  {
+    "ts": "2026-11-15T18:20:00-07:00",
+    "ms_played": 210000,
+    "master_metadata_track_name": "SYNTHETIC Example Track B",
+    "master_metadata_album_artist_name": "SYNTHETIC Example Artist B",
+    "spotify_track_uri": null
+  }
+]

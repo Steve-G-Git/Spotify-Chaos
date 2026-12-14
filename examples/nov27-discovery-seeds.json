@@ -1,0 +1,1392 @@
+{
+  "adjacent_discoveries": [
+    {
+      "id": "6A4WHONiMyBzyjlRl0UwV9",
+      "title": "Bedside Table",
+      "artist": "Bedhead",
+      "genre": "slowcore",
+      "url": "https://open.spotify.com/track/6A4WHONiMyBzyjlRl0UwV9?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=882c86c5-111d-4e90-b862-2c8b565b2b04"
+    },
+    {
+      "id": "4J35P4WwTQ1yYIN4ilAYC7",
+      "title": "Breakfast of Champions",
+      "artist": "Rainer Maria",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/4J35P4WwTQ1yYIN4ilAYC7?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=e967302d-2ca3-474f-8cb9-d0a536070d1a"
+    },
+    {
+      "id": "5sfXK6yQlY9vSzuR3f3oD8",
+      "title": "Stakes Is High",
+      "artist": "De La Soul",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/5sfXK6yQlY9vSzuR3f3oD8?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=8cfdb319-5ed3-4350-9a34-2e011df2a1a0"
+    },
+    {
+      "id": "7yZF4VuAjjcXjcMbqwZtQc",
+      "title": "Gold Day",
+      "artist": "Sparklehorse",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/7yZF4VuAjjcXjcMbqwZtQc?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=3556fb52-06d0-49ce-b5a5-356c3916ea8d"
+    },
+    {
+      "id": "0HuENYYemxOE3RoVft3w4t",
+      "title": "Quality Revenge at Last",
+      "artist": "Hey Mercedes",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/0HuENYYemxOE3RoVft3w4t?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7bd58ace-6356-4ed3-a83a-6bdd6d6c2d55"
+    },
+    {
+      "id": "32WDVNZXIAuu7EqncTTKjH",
+      "title": "Electric Relaxation",
+      "artist": "A Tribe Called Quest",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/32WDVNZXIAuu7EqncTTKjH?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f440ff28-10cd-409c-a1c8-cbdeffba97c3"
+    },
+    {
+      "id": "3wgONxKYvwtH1fECL3D810",
+      "title": "The Orchids",
+      "artist": "Califone",
+      "genre": "folk rock",
+      "url": "https://open.spotify.com/track/3wgONxKYvwtH1fECL3D810?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=8b707c63-59e6-4ed1-b6f4-8f245448cae6"
+    },
+    {
+      "id": "33D9324tFqSUOyX1NFIeKH",
+      "title": "Hope For Us",
+      "artist": "The Jealous Sound",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/33D9324tFqSUOyX1NFIeKH?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=41208140-03ef-4071-ad8e-84546ba523bd"
+    },
+    {
+      "id": "2YM9qQklVODlkC3T9YD0e0",
+      "title": "9th Wonder (Blackitolism)",
+      "artist": "Digable Planets, Jazzy Joyce",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/2YM9qQklVODlkC3T9YD0e0?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b8569fa6-3bbb-45b9-a820-0367f6fe47a9"
+    },
+    {
+      "id": "13pcMVbQ5jOVJK7QN4ADSy",
+      "title": "Bad As They Seem",
+      "artist": "Hayden",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/13pcMVbQ5jOVJK7QN4ADSy?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=c43e5e03-1d09-43ce-8acf-d358715b0f88"
+    },
+    {
+      "id": "5Oo8rIGjBn008Os33nMhsR",
+      "title": "The Phone Works Both Ways",
+      "artist": "The Jazz June",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/5Oo8rIGjBn008Os33nMhsR?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f5066bc2-6036-4be5-aa85-0a17c13cba52"
+    },
+    {
+      "id": "4k9EkhkFZY8Bk41Qi0Ob7P",
+      "title": "The Choice Is Yours (Revisited)",
+      "artist": "Black Sheep",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/4k9EkhkFZY8Bk41Qi0Ob7P?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=21104dea-39ec-4614-82dc-d7b4a3c56404"
+    },
+    {
+      "id": "3UTKuCUcoA2HQksp7veM6C",
+      "title": "The Hours",
+      "artist": "Beach House",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/3UTKuCUcoA2HQksp7veM6C?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=e8179712-01a1-4ff5-801e-e296070bd43d"
+    },
+    {
+      "id": "5rH5kb3vapjDifLxgK3P4Q",
+      "title": "Calm Americans",
+      "artist": "Elliott",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/5rH5kb3vapjDifLxgK3P4Q?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0d0b822f-f507-4865-b9c7-4e33496918b6"
+    },
+    {
+      "id": "6bVUwujYeG4u9IBm4Vugfs",
+      "title": "Straight Out The Jungle",
+      "artist": "Jungle Brothers",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6bVUwujYeG4u9IBm4Vugfs?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=91223f73-a65c-452d-a939-02add4b57867"
+    },
+    {
+      "id": "4mTgvRi6Sy3Ya8PDzZy0XH",
+      "title": "Dream About Me",
+      "artist": "The Depreciation Guild",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/4mTgvRi6Sy3Ya8PDzZy0XH?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b7d3af53-2456-434d-bfed-a62191616421"
+    },
+    {
+      "id": "14VhPwPprm7FxUTx1Tswhx",
+      "title": "Pantomime",
+      "artist": "Engine Down",
+      "genre": "post-hardcore",
+      "url": "https://open.spotify.com/track/14VhPwPprm7FxUTx1Tswhx?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=8458a6f5-ca63-4332-bbbc-0f67f7c95645"
+    },
+    {
+      "id": "0bskKGZvp1HsNn6oD8Q8Jl",
+      "title": "Case of the P.T.A.",
+      "artist": "Leaders of the New School",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/0bskKGZvp1HsNn6oD8Q8Jl?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6279b605-81aa-4da9-a5ce-5f9c14a662df"
+    },
+    {
+      "id": "4dO1Cww8jKU0yWfrWvqLLw",
+      "title": "Cave-in",
+      "artist": "Codeine",
+      "genre": "slowcore",
+      "url": "https://open.spotify.com/track/4dO1Cww8jKU0yWfrWvqLLw?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=53b8467d-9f70-4cd8-ad54-3cc172282cd5"
+    },
+    {
+      "id": "75zeXOetn3sWkCQAHy0NjX",
+      "title": "Hold Your Breath",
+      "artist": "Denali",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/75zeXOetn3sWkCQAHy0NjX?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d70d0db4-0308-4812-9bae-efcc94ba9715"
+    },
+    {
+      "id": "0WVqFNhP455QxcS1VhIWmo",
+      "title": "Ego Trippin'",
+      "artist": "Ultramagnetic MC's",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/0WVqFNhP455QxcS1VhIWmo?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=fdcc3c1e-ab8a-47f9-9d65-8dd1a51e7e16"
+    },
+    {
+      "id": "3cDYKBsTRiDV5AVXejHw62",
+      "title": "Bunch",
+      "artist": "Seam",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/3cDYKBsTRiDV5AVXejHw62?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a6404f09-31a8-46a6-85ec-d53dd1880a4e"
+    },
+    {
+      "id": "7ykcDvYCSJ4D74lBR66yUH",
+      "title": "This Day Next Year",
+      "artist": "Karate",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/7ykcDvYCSJ4D74lBR66yUH?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5dd1d9ca-76bc-48f4-8898-b615980b425c"
+    },
+    {
+      "id": "6E9YpAHxmrhuupiOFkK5xP",
+      "title": "Looking At The Front Door",
+      "artist": "Main Source",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6E9YpAHxmrhuupiOFkK5xP?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=e8057ab7-71f3-49d2-8276-0f6b4fb877ad"
+    },
+    {
+      "id": "3kpRgTtMnArQ5Gay0JxElf",
+      "title": "Hot Dreams",
+      "artist": "Timber Timbre",
+      "genre": "folk rock",
+      "url": "https://open.spotify.com/track/3kpRgTtMnArQ5Gay0JxElf?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=43fba96e-6585-403a-ae97-837febfeb946"
+    },
+    {
+      "id": "4eaa2fm3ZuTzKNRQJhDLKw",
+      "title": "Red",
+      "artist": "12 RODS",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/4eaa2fm3ZuTzKNRQJhDLKw?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=1680755a-e4e6-49fe-adc0-fe4f7121a8ea"
+    },
+    {
+      "id": "2Mb3zpobD0CvJGWv6NpsPy",
+      "title": "They Reminisce Over You (T.R.O.Y.)",
+      "artist": "Pete Rock & C.L. Smooth",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/2Mb3zpobD0CvJGWv6NpsPy?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=65edca64-bc24-4d60-b09f-a1f9b85a6fd8"
+    },
+    {
+      "id": "1fw0STPzRwJ5hg5rMtAu70",
+      "title": "Fools",
+      "artist": "The Dodos",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/1fw0STPzRwJ5hg5rMtAu70?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=128faca1-11c0-499b-b784-3a080bacce89"
+    },
+    {
+      "id": "7GgXkT1jlg4MN9KYo3ULwK",
+      "title": "Radio",
+      "artist": "Christie Front Drive",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/7GgXkT1jlg4MN9KYo3ULwK?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=74e04c61-137d-4fc6-89b4-e760fcdd061f"
+    },
+    {
+      "id": "1hjZVsg76DhYn2Pr1Hz1Xz",
+      "title": "Blue Cheese",
+      "artist": "The UMC's",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/1hjZVsg76DhYn2Pr1Hz1Xz?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=91eda494-014c-4542-b50a-f19ffcc77309"
+    },
+    {
+      "id": "3BdHMOIA9B0bN53jbE5nWe",
+      "title": "Blue Light",
+      "artist": "Mazzy Star",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/3BdHMOIA9B0bN53jbE5nWe?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6c0066e2-1739-4daf-9cbc-87eda14b0237"
+    },
+    {
+      "id": "2HmdQtNJDraTM9JNQCXC0K",
+      "title": "A Lull In Traffic",
+      "artist": "The Gloria Record",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/2HmdQtNJDraTM9JNQCXC0K?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=cf183d08-2a3e-4d37-b99b-6a58aab9c29a"
+    },
+    {
+      "id": "6QoFrQ4eU2PRl1gvlPwmTL",
+      "title": "All for One",
+      "artist": "Brand Nubian",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6QoFrQ4eU2PRl1gvlPwmTL?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a5833f94-2e36-4a77-af02-59ec3348fc27"
+    },
+    {
+      "id": "7l3ccltGPIkcICT4u3Cko6",
+      "title": "Bent Nail",
+      "artist": "Nothing",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/7l3ccltGPIkcICT4u3Cko6?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7e73bac8-36f6-435e-9603-fb9e1c7b775f"
+    },
+    {
+      "id": "0eUgFlEnv3A8ssT3gObBVN",
+      "title": "Angel On Hiatus",
+      "artist": "Benton Falls",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/0eUgFlEnv3A8ssT3gObBVN?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d19ca22a-b6ba-479c-999a-447587153055"
+    },
+    {
+      "id": "39VMTN5lZ9x41aySZGTbsJ",
+      "title": "Peachfuzz",
+      "artist": "KMD",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/39VMTN5lZ9x41aySZGTbsJ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=158a615e-8304-4664-bed3-f5e288883460"
+    },
+    {
+      "id": "40MYrR5GY6f0ghFOnJJC9v",
+      "title": "Gold Dust",
+      "artist": "Duster",
+      "genre": "slowcore",
+      "url": "https://open.spotify.com/track/40MYrR5GY6f0ghFOnJJC9v?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=fcf6465e-764d-488c-aebf-002be4c4a744"
+    },
+    {
+      "id": "5AK7Ilss8jIsRNhh5mIkkR",
+      "title": "For Apples",
+      "artist": "The Casket Lottery",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/5AK7Ilss8jIsRNhh5mIkkR?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=17aeefd8-c88d-47b3-9a49-a1e18039e3a3"
+    },
+    {
+      "id": "0PV1TFUMTBrDETzW6KQulB",
+      "title": "93 'Til Infinity",
+      "artist": "Souls Of Mischief",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/0PV1TFUMTBrDETzW6KQulB?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=aa4c45dd-18e4-4e39-b13a-1a6382275b6d"
+    },
+    {
+      "id": "5PvqFnDaO9L2BTOY8HLVk8",
+      "title": "Cold Blooded Old Times",
+      "artist": "Smog",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/5PvqFnDaO9L2BTOY8HLVk8?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=71bb345e-e0ef-4752-ae7d-fd2779fd83af"
+    },
+    {
+      "id": "4lbWXhQgqfVJCminawGoDP",
+      "title": "Yellow Hall",
+      "artist": "Pygmy Lush",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/4lbWXhQgqfVJCminawGoDP?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b441751a-98b9-44c3-a9f9-ba646e12a64a"
+    },
+    {
+      "id": "3Dh10QBwBWVQAMJNNhLRq4",
+      "title": "You Never Knew",
+      "artist": "Hieroglyphics",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/3Dh10QBwBWVQAMJNNhLRq4?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=e36dbcc6-583f-4cd9-99d4-f0aad1be744d"
+    },
+    {
+      "id": "68Euox5QCQrf0sMI847CfC",
+      "title": "When U Love Somebody",
+      "artist": "Fruit Bats",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/68Euox5QCQrf0sMI847CfC?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d6534117-2416-408c-84ca-ac2562d57ca6"
+    },
+    {
+      "id": "3V0wnujVM6CYTsAXnM2hf8",
+      "title": "Payroll",
+      "artist": "Mock Orange",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/3V0wnujVM6CYTsAXnM2hf8?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=fb7c4239-0996-4a12-8d88-191fbe96b06d"
+    },
+    {
+      "id": "5vh9GfhmvKwEGN7uCwtGwp",
+      "title": "Acid Raindrops",
+      "artist": "People Under The Stairs, Camel MC",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/5vh9GfhmvKwEGN7uCwtGwp?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=9c2dc331-83d6-4ae6-b708-7d7adec0856b"
+    },
+    {
+      "id": "6rv4gfOtrlYFrcu03gZkUW",
+      "title": "I Follow You",
+      "artist": "Melody's Echo Chamber",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/6rv4gfOtrlYFrcu03gZkUW?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=4f30dbae-4c38-42dc-b2dc-8d4595d22fda"
+    },
+    {
+      "id": "4yhxb1aI8vKeDrpKCSm4Mf",
+      "title": "Spit Fountain",
+      "artist": "Algernon Cadwallader",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/4yhxb1aI8vKeDrpKCSm4Mf?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d293fcfb-1ff6-4ce3-8cd6-e37a067914ad"
+    },
+    {
+      "id": "1phAamfbuHtTx7NsxFwArx",
+      "title": "Props Over Here",
+      "artist": "The Beatnuts",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/1phAamfbuHtTx7NsxFwArx?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ece5d0a6-5589-417e-8b19-331aa267696a"
+    },
+    {
+      "id": "0eZjwNa0wGZSzsOnt4T2hG",
+      "title": "Void in Blue",
+      "artist": "Glare",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/0eZjwNa0wGZSzsOnt4T2hG?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=9d3d65fe-e7c2-4f36-9651-53a044f6ee5d"
+    },
+    {
+      "id": "2iO2cUQjEKwYlsNA8NvzJJ",
+      "title": "I Think We're in Minsk",
+      "artist": "Snowing",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/2iO2cUQjEKwYlsNA8NvzJJ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0b103adf-38b9-47e2-8872-09c4c4b53797"
+    },
+    {
+      "id": "5iQsF1zSb797HDUiBuT48a",
+      "title": "Next Level",
+      "artist": "Showbiz & A.G.",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/5iQsF1zSb797HDUiBuT48a?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=cc156f72-d716-4287-98ff-a935a01aadf5"
+    },
+    {
+      "id": "01OXa5tVuCssU6j8TY7kxr",
+      "title": "Words",
+      "artist": "Low",
+      "genre": "slowcore",
+      "url": "https://open.spotify.com/track/01OXa5tVuCssU6j8TY7kxr?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=910af275-9469-4310-a4af-9f6576c67ebd"
+    },
+    {
+      "id": "6gX06vHURH9mukp4iQD1ms",
+      "title": "Hoods Up",
+      "artist": "Street Smart Cyclist",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/6gX06vHURH9mukp4iQD1ms?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a7013ec0-3840-497b-96b5-fe3d321ef6c1"
+    },
+    {
+      "id": "7kcOaMyfSqCCJdoMiDQ0Bg",
+      "title": "Stress",
+      "artist": "Organized Konfusion",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/7kcOaMyfSqCCJdoMiDQ0Bg?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=fae37a81-eb54-4bcf-a3d0-2f8e9b246e35"
+    },
+    {
+      "id": "5fFy6B6n5B0Yg5dngYhpLb",
+      "title": "For Real",
+      "artist": "Okkervil River",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/5fFy6B6n5B0Yg5dngYhpLb?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0b9c151f-f749-4a76-9a73-4e33af0b139a"
+    },
+    {
+      "id": "5Ipz5x7qcYgvvaM1qgNySO",
+      "title": "Ya'll Boots Hats? (Die Angry)",
+      "artist": "Glocca Morra",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/5Ipz5x7qcYgvvaM1qgNySO?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0384d72e-332e-495a-bb68-fa597c6f8753"
+    },
+    {
+      "id": "11EKqwTjmJJuvIIbtJzIyh",
+      "title": "Time's Up",
+      "artist": "O.C.",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/11EKqwTjmJJuvIIbtJzIyh?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=72ed1322-b06d-47d1-a029-815ca309794a"
+    },
+    {
+      "id": "6Thn8AOHIwPCkf2O4ZgfC2",
+      "title": "Song for Zula",
+      "artist": "Phosphorescent",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/6Thn8AOHIwPCkf2O4ZgfC2?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5b68208a-c430-4bc3-9fea-d85bdb783646"
+    },
+    {
+      "id": "6TErtDZj1mDZiCpGE9p0Yb",
+      "title": "Too Late Now",
+      "artist": "Brave Bird",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/6TErtDZj1mDZiCpGE9p0Yb?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=340dadc1-f40f-45fa-8ddc-c7fedbd0128c"
+    },
+    {
+      "id": "20DcrlNK0NcRknbX4wcEO4",
+      "title": "Luchini AKA This Is It",
+      "artist": "Camp Lo",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/20DcrlNK0NcRknbX4wcEO4?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=751686a5-7561-4997-9c2b-a4ff54f50073"
+    },
+    {
+      "id": "05ZUxHiGT7VR6ShJjhwJxn",
+      "title": "Down the Line",
+      "artist": "Beach Fossils",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/05ZUxHiGT7VR6ShJjhwJxn?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f2c54178-0716-41af-9e5a-b7100b088934"
+    },
+    {
+      "id": "1aT2dSJgcxRs4q0sfB188o",
+      "title": "Cut Self Not",
+      "artist": "Faraquet",
+      "genre": "post-hardcore",
+      "url": "https://open.spotify.com/track/1aT2dSJgcxRs4q0sfB188o?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0a663fc5-5478-4c85-bc60-272d329cd9cd"
+    },
+    {
+      "id": "6mNV7kX26cP6of64E6LqIV",
+      "title": "8 Steps to Perfection",
+      "artist": "Company Flow",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6mNV7kX26cP6of64E6LqIV?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b89385c5-4881-40d9-b58c-1a5479e7bc94"
+    },
+    {
+      "id": "6Y185DCfJ2mCI7aU65WdJl",
+      "title": "Glow",
+      "artist": "Slow Crush",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/6Y185DCfJ2mCI7aU65WdJl?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7ae68c6b-ec7d-4336-adef-3ff3aeaf9756"
+    },
+    {
+      "id": "56qFMulG9LpJvnlTFXyKGi",
+      "title": "The Sweat Descends",
+      "artist": "Les Savy Fav",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/56qFMulG9LpJvnlTFXyKGi?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ad787040-74a1-4d40-930e-839505aa7235"
+    },
+    {
+      "id": "1OKZqBMP3JK8LkpXVKNEr5",
+      "title": "Iron Galaxy",
+      "artist": "Cannibal Ox",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/1OKZqBMP3JK8LkpXVKNEr5?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=085f0032-b261-44ae-b86b-4c977eaf6f23"
+    },
+    {
+      "id": "7r3aJsx8UwkUEYavNiQ3XU",
+      "title": "Shore Power",
+      "artist": "Acetone",
+      "genre": "slowcore",
+      "url": "https://open.spotify.com/track/7r3aJsx8UwkUEYavNiQ3XU?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b5a599a7-0c31-49ae-90bb-b7f16b04c8fd"
+    },
+    {
+      "id": "7BUUpfCxPMvofoLi8nT0Iw",
+      "title": "If Credit's What Matters I'll Take Credit",
+      "artist": "Hot Snakes",
+      "genre": "post-hardcore",
+      "url": "https://open.spotify.com/track/7BUUpfCxPMvofoLi8nT0Iw?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=399486cd-f8cb-4e0f-b4b8-c9815c99b7d7"
+    },
+    {
+      "id": "0DyR3WFGySwyI2BqDM9POZ",
+      "title": "Fall In Love",
+      "artist": "Slum Village",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/0DyR3WFGySwyI2BqDM9POZ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d674e0ae-e119-4810-b7ea-09b53ec6d408"
+    },
+    {
+      "id": "0lCgAEyTIzwbJHHPmeE7PF",
+      "title": "My Backwards Walk",
+      "artist": "Frightened Rabbit",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/0lCgAEyTIzwbJHHPmeE7PF?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=2760b81e-f90d-4f52-9711-f3be248bdf84"
+    },
+    {
+      "id": "4Tkxvxb3cEV9uM4oXcWQ4s",
+      "title": "On A Rope",
+      "artist": "Rocket From The Crypt",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/4Tkxvxb3cEV9uM4oXcWQ4s?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=db4e14c2-8507-4668-a8ad-267b74534ece"
+    },
+    {
+      "id": "6xQ8drnnljrgBscmT5ZqBw",
+      "title": "Proceed",
+      "artist": "The Roots",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6xQ8drnnljrgBscmT5ZqBw?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=2bdacf48-63d4-456d-9641-e8013e66d3aa"
+    },
+    {
+      "id": "2Zil3WE87dHNuxKTtPBEEX",
+      "title": "Ohio",
+      "artist": "Damien Jurado",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/2Zil3WE87dHNuxKTtPBEEX?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b5749310-a804-4325-8223-e4d1efbf8999"
+    },
+    {
+      "id": "0k483dcMGE6ylstRbUss1p",
+      "title": "Heart Attack American",
+      "artist": "The Bronx",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/0k483dcMGE6ylstRbUss1p?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6bb1cf09-a786-419c-a86a-bd9b340d62b0"
+    },
+    {
+      "id": "3lGBvPUgO7MJltUnBlOpe9",
+      "title": "Mass Appeal",
+      "artist": "Gang Starr",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/3lGBvPUgO7MJltUnBlOpe9?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0fdaf682-9eff-43b8-b98d-f36a6797503e"
+    },
+    {
+      "id": "5MpmUj1loMkDRFqRqcgd6H",
+      "title": "Chinatown",
+      "artist": "Wild Nothing",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/5MpmUj1loMkDRFqRqcgd6H?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=909c29d6-b2df-41c6-a732-68f4d36736c2"
+    },
+    {
+      "id": "0JU7RudWeT8amFfQA5Yobq",
+      "title": "Fix My Brain",
+      "artist": "The Marked Men",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/0JU7RudWeT8amFfQA5Yobq?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=44cb5689-187e-4dec-b1d4-286d32097059"
+    },
+    {
+      "id": "6h1XGMes6gJtYTGfb1TUup",
+      "title": "Come Clean",
+      "artist": "Guru, Jeru The Damaja",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6h1XGMes6gJtYTGfb1TUup?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=edeacc0c-c917-40e2-9d45-80391d499222"
+    },
+    {
+      "id": "5dRe26M7Fy71bqGpB4ltyl",
+      "title": "Starting Over",
+      "artist": "LSD and the Search for God",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/5dRe26M7Fy71bqGpB4ltyl?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=84ef69c1-01e2-4a6b-be38-86121d6780a7"
+    },
+    {
+      "id": "6lPc8iWt2GoRQ4aoCcJd5P",
+      "title": "See/Saw",
+      "artist": "Jay Reatard",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/6lPc8iWt2GoRQ4aoCcJd5P?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f9d2dd89-9c78-4aac-b1bf-37f19cb92054"
+    },
+    {
+      "id": "5CRM9TgBcwRbK3LyHUJhrQ",
+      "title": "Who Got Da Props",
+      "artist": "Black Moon, Smif-N-Wessun",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/5CRM9TgBcwRbK3LyHUJhrQ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b087296d-e401-45c0-a2bb-bcdac95152d5"
+    },
+    {
+      "id": "5CgqLtqawTUzRjnppGjNjU",
+      "title": "So You Wanna Be A Superhero",
+      "artist": "Carissa's Wierd",
+      "genre": "slowcore",
+      "url": "https://open.spotify.com/track/5CgqLtqawTUzRjnppGjNjU?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6db706a7-f089-41f2-b7f5-628ad30f0347"
+    },
+    {
+      "id": "6kpJGFFVsloSGd6PbEeve9",
+      "title": "Pray for Rain",
+      "artist": "The Ergs!",
+      "genre": "pop punk",
+      "url": "https://open.spotify.com/track/6kpJGFFVsloSGd6PbEeve9?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5ec466d1-f424-4b9b-aea4-1e709fae4778"
+    },
+    {
+      "id": "5fyRqeycMofUoGmDis5Gu6",
+      "title": "Bucktown",
+      "artist": "Smif-N-Wessun",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/5fyRqeycMofUoGmDis5Gu6?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ba6488cb-d045-4899-910e-32397264254f"
+    },
+    {
+      "id": "2HId3BINIn4znnME9nodGo",
+      "title": "Cold Days from the Birdhouse",
+      "artist": "The Twilight Sad",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/2HId3BINIn4znnME9nodGo?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d199647b-499d-4d10-a5d5-8139281fcb75"
+    },
+    {
+      "id": "41DYub9JQjM0Uv50BVLAep",
+      "title": "December is the Longest Month",
+      "artist": "Chumped",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/41DYub9JQjM0Uv50BVLAep?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7e6b8b27-6501-43d0-bba2-e560391df96c"
+    },
+    {
+      "id": "1UI0zKmwoih5srnh3HF5Av",
+      "title": "Me And Jesus The Pimp In A '79 Granada Last Night",
+      "artist": "The Coup",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/1UI0zKmwoih5srnh3HF5Av?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=227b97ac-98b1-4ab8-9752-af781797f529"
+    },
+    {
+      "id": "7pzSiISHRFQTlMKLZ94Z54",
+      "title": "You May Be Blue",
+      "artist": "Vetiver",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/7pzSiISHRFQTlMKLZ94Z54?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=817660c7-cb9a-426e-82fc-5258d6729fa5"
+    },
+    {
+      "id": "1luXZ3wGajUSfwMs24Izvp",
+      "title": "Glass House",
+      "artist": "Screaming Females",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/1luXZ3wGajUSfwMs24Izvp?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7344ee9c-18ba-4506-a110-4c13c36e4350"
+    },
+    {
+      "id": "4paRDS0LDHtb5WvwJ1Ahwb",
+      "title": "Inner City Boundaries",
+      "artist": "Freestyle Fellowship",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/4paRDS0LDHtb5WvwJ1Ahwb?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=1f45d4b1-2dfa-476e-89ef-4cc4475b0f1e"
+    },
+    {
+      "id": "5SlzxYsSqK0BRAh5a54slx",
+      "title": "After the Moment",
+      "artist": "Craft Spells",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/5SlzxYsSqK0BRAh5a54slx?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=894aa916-bd80-4f76-b687-91069df6d6d5"
+    },
+    {
+      "id": "3ccOnwiiwcF60rT7ZlNLQv",
+      "title": "Most Space",
+      "artist": "Worriers",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/3ccOnwiiwcF60rT7ZlNLQv?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=61971ab1-888d-4135-8ce0-d5b3ea65bb82"
+    },
+    {
+      "id": "3lt2mRsjIO1cW98Ep9RGiY",
+      "title": "Makeshift Patriot",
+      "artist": "Sage Francis",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/3lt2mRsjIO1cW98Ep9RGiY?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=80b8b7fe-83f0-4f61-a790-bbdab33d4503"
+    },
+    {
+      "id": "5Rfd83Vq8C60cs5ddcY8aq",
+      "title": "February Fourteenth",
+      "artist": "Lilys",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/5Rfd83Vq8C60cs5ddcY8aq?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=88a3cbaf-35d6-4405-81b6-3e0e52af37cb"
+    },
+    {
+      "id": "26OiiBenjTB9xYdvgxyH0j",
+      "title": "Separate Songs",
+      "artist": "Restorations",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/26OiiBenjTB9xYdvgxyH0j?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=36d23d18-3e05-4d57-80c7-1e2f360ae9d9"
+    },
+    {
+      "id": "4v0AFz0KGhnH6Ppmz3QjmB",
+      "title": "Stepfather Factory",
+      "artist": "El-P",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/4v0AFz0KGhnH6Ppmz3QjmB?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ccfe7d41-d608-4386-a2d3-502ce119fe67"
+    },
+    {
+      "id": "453spNn4mGdYErYt3rGhSX",
+      "title": "Kettering",
+      "artist": "The Antlers",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/453spNn4mGdYErYt3rGhSX?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d21d5493-4569-4e7b-9fb0-9977412721ae"
+    },
+    {
+      "id": "5xirh7Rwop62sbqyq2aPxk",
+      "title": "Pants",
+      "artist": "Lemuria",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/5xirh7Rwop62sbqyq2aPxk?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=158a4dc1-9897-496d-8564-8c3b6471b85e"
+    },
+    {
+      "id": "05GnmzpvnAUwnXuOQ5OTop",
+      "title": "Daylight",
+      "artist": "Aesop Rock",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/05GnmzpvnAUwnXuOQ5OTop?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ac827d30-01e5-449a-a10c-5eabdfddec04"
+    },
+    {
+      "id": "1bAZV1EBTRi9t1cVg75i8t",
+      "title": "I Want Wind to Blow",
+      "artist": "The Microphones",
+      "genre": "indie folk",
+      "url": "https://open.spotify.com/track/1bAZV1EBTRi9t1cVg75i8t?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ae4a22a1-d5a3-4f34-9963-4d1fb7031f6f"
+    },
+    {
+      "id": "3RgUzbBzDYimNWvEbkQPIQ",
+      "title": "Bridge to Hawaii",
+      "artist": "Tacocat",
+      "genre": "punk rock",
+      "url": "https://open.spotify.com/track/3RgUzbBzDYimNWvEbkQPIQ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0a69ef54-ba21-43ac-8f19-8e1e73c08065"
+    },
+    {
+      "id": "3uCizHbUJRaYLPBbEUhh0l",
+      "title": "GodLovesUgly",
+      "artist": "Atmosphere, Slug, Ant",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/3uCizHbUJRaYLPBbEUhh0l?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b75fe145-480f-4885-8c5b-dfb65647df2c"
+    },
+    {
+      "id": "1OKkG3vxEuBBwLw1gCqdNW",
+      "title": "Dsco",
+      "artist": "Sweet Trip",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/1OKkG3vxEuBBwLw1gCqdNW?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b6a315a3-db4c-4480-9428-9136a86dcc12"
+    },
+    {
+      "id": "6Ga63cZkqQevUlwTiOjPd7",
+      "title": "Here's Your Future",
+      "artist": "The Thermals",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/6Ga63cZkqQevUlwTiOjPd7?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=3e4d87de-db11-48cb-bdee-7b9382c73255"
+    },
+    {
+      "id": "61WmlU4oDK5eBUhiMYZT1E",
+      "title": "Waves",
+      "artist": "J Dilla",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/61WmlU4oDK5eBUhiMYZT1E?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0a331727-954c-447e-b5f4-049a5b1a5a5a"
+    },
+    {
+      "id": "1S9JsiwKxdCWZT5IyVa4BA",
+      "title": "Flying",
+      "artist": "The Telescopes",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/1S9JsiwKxdCWZT5IyVa4BA?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=e91c24ad-0a74-4a5b-8870-f752d024ee55"
+    },
+    {
+      "id": "6voBjlyjKJ51YmsuOhVxmM",
+      "title": "To Hell With Good Intentions",
+      "artist": "Mclusky",
+      "genre": "post-hardcore",
+      "url": "https://open.spotify.com/track/6voBjlyjKJ51YmsuOhVxmM?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=3b356319-324e-4b99-b750-314de1c9eb9e"
+    },
+    {
+      "id": "2R0MySb9tgrWIv2mttYAYR",
+      "title": "Deception",
+      "artist": "Blackalicious",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/2R0MySb9tgrWIv2mttYAYR?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7e06a5a5-cabc-46a6-8f81-7f75ef43a7f6"
+    },
+    {
+      "id": "0VCeEZ8wWwuqct2o4ztNcM",
+      "title": "The Kindness of Strangers",
+      "artist": "The American Analog Set",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/0VCeEZ8wWwuqct2o4ztNcM?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ff1712a3-6516-4bac-884e-0a79af78e5a3"
+    },
+    {
+      "id": "2fbGRFETJ6lHNeyujSjOsa",
+      "title": "Manchasm",
+      "artist": "Future Of The Left",
+      "genre": "post-hardcore",
+      "url": "https://open.spotify.com/track/2fbGRFETJ6lHNeyujSjOsa?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=908b438e-11dd-495b-b5b2-d20643b81e93"
+    },
+    {
+      "id": "5eV0XIpuWFS8H7OYDDxA4E",
+      "title": "If You Must",
+      "artist": "Del The Funky Homosapien",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/5eV0XIpuWFS8H7OYDDxA4E?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a008371a-a2ab-44cb-9716-de13623632b3"
+    },
+    {
+      "id": "4i1RRMLpGEDqT5vInUvwX7",
+      "title": "Fear of Flying",
+      "artist": "Bowery Electric",
+      "genre": "dream pop",
+      "url": "https://open.spotify.com/track/4i1RRMLpGEDqT5vInUvwX7?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f8b82e63-5875-46fc-91ab-0d29391d290b"
+    },
+    {
+      "id": "0Nn4RrvVfwSSLDvkhdRc1n",
+      "title": "Damaged Goods",
+      "artist": "Gang Of Four",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/0Nn4RrvVfwSSLDvkhdRc1n?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=004600a4-48f3-4f18-855e-bcd67e43cc40"
+    },
+    {
+      "id": "0ohevmkspqkIe3gd4JXVPi",
+      "title": "Reality Check (feat. One Be Lo & Senim Silla)",
+      "artist": "Binary Star, Senim Silla, One Be Lo",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/0ohevmkspqkIe3gd4JXVPi?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7015d1e9-c173-4283-95d2-391351e7ba5b"
+    },
+    {
+      "id": "66joDxhdI2CjqMwti4ZHqg",
+      "title": "I Want To Touch You",
+      "artist": "Catherine Wheel",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/66joDxhdI2CjqMwti4ZHqg?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=13b78385-61a8-4430-8c7f-b6901efbc8b0"
+    },
+    {
+      "id": "5fKF3D1sMAugc9tTHGrHWR",
+      "title": "Ex-Lion Tamer",
+      "artist": "Wire",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/5fKF3D1sMAugc9tTHGrHWR?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ef9f00bb-b12f-4381-96bd-86299e3c9756"
+    },
+    {
+      "id": "6piDHcH0vdPWzIg2uU2q3K",
+      "title": "Lovin' It (feat. Joe Scudda)",
+      "artist": "Little Brother",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6piDHcH0vdPWzIg2uU2q3K?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=cf3aa89e-275f-413e-a6b8-18b4c0c03405"
+    },
+    {
+      "id": "1Roe5sWpYp5yWMfclCH9jk",
+      "title": "Blue Collar Love",
+      "artist": "Starflyer 59",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/1Roe5sWpYp5yWMfclCH9jk?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=3cf7f971-e393-4b78-ba5e-44aa42b83847"
+    },
+    {
+      "id": "5oXm58OdnsRPy2wyz3ES5u",
+      "title": "Fairytale in the Supermarket",
+      "artist": "The Raincoats",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/5oXm58OdnsRPy2wyz3ES5u?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=59e0313e-d6a9-4279-82b3-fb5417107260"
+    },
+    {
+      "id": "6VRNefU9oofbuggGsCfeOA",
+      "title": "All Balls",
+      "artist": "Aceyalone",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/6VRNefU9oofbuggGsCfeOA?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=eb9fc507-64a1-4a94-9102-b87b713f913f"
+    },
+    {
+      "id": "3emdbyDggzU2SqnJq307UO",
+      "title": "Same Lies As Yesterday",
+      "artist": "The Meeting Places",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/3emdbyDggzU2SqnJq307UO?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0f1cddef-b223-42b3-9cf7-4efb09763c04"
+    },
+    {
+      "id": "395kSI564E2Rl1Nh5kGOxQ",
+      "title": "Typical Girls",
+      "artist": "The Slits",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/395kSI564E2Rl1Nh5kGOxQ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7ba3ca71-0d22-4054-ad52-061f92e0ea0e"
+    },
+    {
+      "id": "22cryigoJ5rjW6Hl9coUbV",
+      "title": "Born To Roll",
+      "artist": "Masta Ace Incorporated",
+      "genre": "hip hop",
+      "url": "https://open.spotify.com/track/22cryigoJ5rjW6Hl9coUbV?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=813285c1-1b43-49cd-aba6-6a7663541edf"
+    },
+    {
+      "id": "3k8ptnrHJn8LzQnvh413c5",
+      "title": "Drain",
+      "artist": "Softcult",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/3k8ptnrHJn8LzQnvh413c5?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=377c45d1-dcdc-428d-944d-e5337496d095"
+    },
+    {
+      "id": "3bSKHihztyH9D1ZyQsoqzI",
+      "title": "That's When I Reach for My Revolver",
+      "artist": "Mission Of Burma",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/3bSKHihztyH9D1ZyQsoqzI?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=1a52f434-0683-4219-abfd-ba01c2a97be8"
+    },
+    {
+      "id": "1n08XfY8nFCLYa0wtEASTV",
+      "title": "Umi",
+      "artist": "Pinkshinyultrablast",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/1n08XfY8nFCLYa0wtEASTV?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=61ce8b96-da9e-4268-b271-b641b041efcc"
+    },
+    {
+      "id": "6mDlskDqoyxOGaBQA5ws6C",
+      "title": "Totally Wired",
+      "artist": "The Fall",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/6mDlskDqoyxOGaBQA5ws6C?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=4cbc9372-e279-4dd3-b606-09bc4d6d4baa"
+    },
+    {
+      "id": "54Biz1kZa4d9fXZdgdaHqN",
+      "title": "Soul In A Jar",
+      "artist": "The Veldt",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/54Biz1kZa4d9fXZdgdaHqN?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ba68efb5-fe77-4f2b-820d-1326ca24a295"
+    },
+    {
+      "id": "5zuQyE2dJWjGTbdpaMxmMA",
+      "title": "Shot By Both Sides",
+      "artist": "Magazine",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/5zuQyE2dJWjGTbdpaMxmMA?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=193bcb1b-b79a-4cb6-affe-e67d102899b3"
+    },
+    {
+      "id": "5xWlSU2MmcXAHCJgvlOwNN",
+      "title": "babysbreath",
+      "artist": "Lovesliescrushing",
+      "genre": "shoegaze",
+      "url": "https://open.spotify.com/track/5xWlSU2MmcXAHCJgvlOwNN?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5b874837-216d-4dcd-915a-d82bef66e973"
+    },
+    {
+      "id": "5gPOiq7h6NydcfXEv2XiYg",
+      "title": "It's Obvious",
+      "artist": "Au Pairs",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/5gPOiq7h6NydcfXEv2XiYg?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=77475c70-e021-4154-892e-763f62935767"
+    },
+    {
+      "id": "7c9zUZP24BFhoM1xhL0ayx",
+      "title": "We Are All Prostitutes",
+      "artist": "The Pop Group",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/7c9zUZP24BFhoM1xhL0ayx?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=c36df56c-605c-4007-9c5c-de52dcf4f922"
+    },
+    {
+      "id": "5z3vg0OK7TAA8fXJv8zz9E",
+      "title": "Horizontal Hold",
+      "artist": "This Heat",
+      "genre": "experimental rock",
+      "url": "https://open.spotify.com/track/5z3vg0OK7TAA8fXJv8zz9E?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=c33e1958-18e4-4e80-8a0b-873cc2513dc2"
+    },
+    {
+      "id": "6bEjOYezTuD2gYq5X7tGlP",
+      "title": "Mind Your Own Business",
+      "artist": "Delta 5",
+      "genre": "post-punk",
+      "url": "https://open.spotify.com/track/6bEjOYezTuD2gYq5X7tGlP?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=2eed8efc-de1e-45d9-a0ca-8a325df3f934"
+    },
+    {
+      "id": "0wyyhXiNSmuHb5xAKhTfSF",
+      "title": "Fire (1997)",
+      "artist": "Strictly Ballroom",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/0wyyhXiNSmuHb5xAKhTfSF?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6c92132e-f344-4ada-8fe5-7117e7a49902"
+    },
+    {
+      "id": "2YFXx5rg4OJ5kBxTdd0szq",
+      "title": "My Bouts With Pouncing",
+      "artist": "The Van Pelt",
+      "genre": "indie rock",
+      "url": "https://open.spotify.com/track/2YFXx5rg4OJ5kBxTdd0szq?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=8b938247-78f0-45cf-825e-14587d29e598"
+    },
+    {
+      "id": "7wu00QzPN5gnGLBdbxtXwD",
+      "title": "Pile! No Pile! Pile!",
+      "artist": "Brave Little Abacus",
+      "genre": "emo",
+      "url": "https://open.spotify.com/track/7wu00QzPN5gnGLBdbxtXwD?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=1cb36cd0-4b8d-44f1-b361-a452b44e6e87"
+    },
+    {
+      "id": "6d0orD5PBnpD430zGLgydd",
+      "title": "Line In The Sand",
+      "artist": "Q And Not U",
+      "genre": "post-hardcore",
+      "url": "https://open.spotify.com/track/6d0orD5PBnpD430zGLgydd?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=254cade0-b231-4875-abbb-168d9f9802e9"
+    }
+  ],
+  "wildcards": [
+    {
+      "id": "2A7qQvMZ710KPFpIvRKI9h",
+      "title": "Beng Beng Beng",
+      "artist": "Femi Kuti",
+      "genre": "afrobeat",
+      "url": "https://open.spotify.com/track/2A7qQvMZ710KPFpIvRKI9h?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=005161c6-e6ed-4e89-9dea-e318847cca4b"
+    },
+    {
+      "id": "3v32VtMTRZbIQJUFsQpeJD",
+      "title": "Rebelión",
+      "artist": "Joe Arroyo, La Verdad",
+      "genre": "salsa",
+      "url": "https://open.spotify.com/track/3v32VtMTRZbIQJUFsQpeJD?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=89a90b5e-63dc-4cee-9e37-34eeda9aee3f"
+    },
+    {
+      "id": "7ogJ1jO41fzk8iwlyxNZoK",
+      "title": "Ya Rayah",
+      "artist": "Rachid Taha",
+      "genre": "chaabi",
+      "url": "https://open.spotify.com/track/7ogJ1jO41fzk8iwlyxNZoK?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=05fa0b29-a6cd-4794-b7c5-4b1f6695c116"
+    },
+    {
+      "id": "52sNZCXb2zP2HNMb4K1nT3",
+      "title": "Storm",
+      "artist": "Otyken",
+      "genre": "siberian folk",
+      "url": "https://open.spotify.com/track/52sNZCXb2zP2HNMb4K1nT3?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5dcaa8c5-d589-40e3-b857-b2e7269733bc"
+    },
+    {
+      "id": "3Om7xxNAn64xJOuU9WVKtp",
+      "title": "Bike",
+      "artist": "Autechre",
+      "genre": "idm",
+      "url": "https://open.spotify.com/track/3Om7xxNAn64xJOuU9WVKtp?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=4dd37ea6-e64f-46d9-b839-7dc38527adc5"
+    },
+    {
+      "id": "3PJMsxg6rz9FOo6xNiASXz",
+      "title": "Goodbye Pork Pie Hat",
+      "artist": "Charles Mingus",
+      "genre": "post-bop",
+      "url": "https://open.spotify.com/track/3PJMsxg6rz9FOo6xNiASXz?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=1dc4a5f3-b7fc-442f-acb8-803ca0c22fe4"
+    },
+    {
+      "id": "2WbYdb0pGbx90T2TZ83PeF",
+      "title": "Constantinople",
+      "artist": "The Residents",
+      "genre": "avant rock",
+      "url": "https://open.spotify.com/track/2WbYdb0pGbx90T2TZ83PeF?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7c5bbb01-f244-4290-85f9-89071b1c7590"
+    },
+    {
+      "id": "1NHd4UVxT5d5EGYzlDq17T",
+      "title": "Inspector Norse",
+      "artist": "Todd Terje",
+      "genre": "nu disco",
+      "url": "https://open.spotify.com/track/1NHd4UVxT5d5EGYzlDq17T?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7a6c874c-d79d-4678-b7b3-b6106222c5b7"
+    },
+    {
+      "id": "5oZTO8XxgXknFiTGpunVjc",
+      "title": "Imouha",
+      "artist": "Etran de L'AÏr",
+      "genre": "desert rock",
+      "url": "https://open.spotify.com/track/5oZTO8XxgXknFiTGpunVjc?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=24580a09-d4a1-4ee2-a920-e63a26b0553a"
+    },
+    {
+      "id": "5N8HRh3pKXakJrdxQKMi1j",
+      "title": "El Preso",
+      "artist": "Fruko Y Sus Tesos",
+      "genre": "salsa dura",
+      "url": "https://open.spotify.com/track/5N8HRh3pKXakJrdxQKMi1j?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5ac3a1ad-14ed-48cc-912c-2e3f07dc086f"
+    },
+    {
+      "id": "4xbAZSAfXfksdBXSvtAHLJ",
+      "title": "Didi",
+      "artist": "Khaled",
+      "genre": "raï",
+      "url": "https://open.spotify.com/track/4xbAZSAfXfksdBXSvtAHLJ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6b902cbd-5a0d-4660-bf1c-bc3ac4f22d6a"
+    },
+    {
+      "id": "3yBr5dRJAbjppfxZg3OUWZ",
+      "title": "Yuve Yuve Yu",
+      "artist": "The HU",
+      "genre": "mongolian folk metal",
+      "url": "https://open.spotify.com/track/3yBr5dRJAbjppfxZg3OUWZ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0e719cfb-37ef-42a4-bbe5-e442c672051f"
+    },
+    {
+      "id": "5Hf2h59YLInKlic7ooWZVd",
+      "title": "Roygbiv",
+      "artist": "Boards of Canada",
+      "genre": "downtempo",
+      "url": "https://open.spotify.com/track/5Hf2h59YLInKlic7ooWZVd?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=43426beb-ec83-46b0-9beb-82360cdb560a"
+    },
+    {
+      "id": "4TSrz1RKWuhTSaKJ6B1BJp",
+      "title": "Space Is The Place",
+      "artist": "Sun Ra",
+      "genre": "avant-garde jazz",
+      "url": "https://open.spotify.com/track/4TSrz1RKWuhTSaKJ6B1BJp?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=d8a61b6d-f040-46cc-b7ae-c4170aaeca03"
+    },
+    {
+      "id": "0LcfPNErwpUQHoUI2TRS56",
+      "title": "Electricity",
+      "artist": "Captain Beefheart & His Magic Band",
+      "genre": "experimental rock",
+      "url": "https://open.spotify.com/track/0LcfPNErwpUQHoUI2TRS56?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ad9b2ed9-c46e-4ec7-8717-483303f6b37b"
+    },
+    {
+      "id": "2BQplCyfCnTV5RvDYBz9UB",
+      "title": "Sometimes He's In My Dreams",
+      "artist": "Mary Lattimore",
+      "genre": "ambient harp",
+      "url": "https://open.spotify.com/track/2BQplCyfCnTV5RvDYBz9UB?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=de281554-9cfb-429a-9db9-a5bff587cb1b"
+    },
+    {
+      "id": "79ewF7kpGeCwdZBuj8I8KN",
+      "title": "Eghass Malan",
+      "artist": "Les Filles de Illighadad",
+      "genre": "tende",
+      "url": "https://open.spotify.com/track/79ewF7kpGeCwdZBuj8I8KN?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=6f6cb88e-c275-4023-908d-b892961c6829"
+    },
+    {
+      "id": "1Z6fpTTJelPqdI4CwvnpK4",
+      "title": "Cali Pachanguero",
+      "artist": "Grupo Niche",
+      "genre": "salsa",
+      "url": "https://open.spotify.com/track/1Z6fpTTJelPqdI4CwvnpK4?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b625b056-7990-4234-bb85-e9f497af2620"
+    },
+    {
+      "id": "4QRr7dn77J0AoA3paGgqGE",
+      "title": "Habib Galbi",
+      "artist": "A-WA",
+      "genre": "yemenite folk",
+      "url": "https://open.spotify.com/track/4QRr7dn77J0AoA3paGgqGE?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=07077f3d-c558-463c-b7c9-17ada6592769"
+    },
+    {
+      "id": "29bhnde7Gvnp7rvY9zsq5S",
+      "title": "SHUM",
+      "artist": "Go_A",
+      "genre": "ukrainian folktronica",
+      "url": "https://open.spotify.com/track/29bhnde7Gvnp7rvY9zsq5S?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=021a2e8e-ea1b-4aea-a981-80133ee56ded"
+    },
+    {
+      "id": "55gnBQAhU5rGzLsXTAx2MM",
+      "title": "Archangel",
+      "artist": "Burial",
+      "genre": "future garage",
+      "url": "https://open.spotify.com/track/55gnBQAhU5rGzLsXTAx2MM?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b4c965f2-b64c-4805-aa3e-57fae39f6ddd"
+    },
+    {
+      "id": "1EuFHPoVGfyfEZBaYExK7v",
+      "title": "Bird's Lament",
+      "artist": "Moondog",
+      "genre": "minimalism",
+      "url": "https://open.spotify.com/track/1EuFHPoVGfyfEZBaYExK7v?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7e4d76ea-945e-477f-a602-ffc4d1eb7bbf"
+    },
+    {
+      "id": "0owTjNO9qfZziEwmFXnKdz",
+      "title": "Philosophy of the World",
+      "artist": "The Shaggs",
+      "genre": "outsider music",
+      "url": "https://open.spotify.com/track/0owTjNO9qfZziEwmFXnKdz?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=adaae9b5-5bc5-4f98-9234-bdfb3bdd611d"
+    },
+    {
+      "id": "333Oq434csQAOaTs5NsITr",
+      "title": "dlp 1.1",
+      "artist": "William Basinski",
+      "genre": "ambient",
+      "url": "https://open.spotify.com/track/333Oq434csQAOaTs5NsITr?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a2a075ce-a796-4aa5-9c1a-0ce53ccaab09"
+    },
+    {
+      "id": "6myCSm2QEXMrgtUxVN313f",
+      "title": "Soubour",
+      "artist": "Songhoy Blues",
+      "genre": "desert blues",
+      "url": "https://open.spotify.com/track/6myCSm2QEXMrgtUxVN313f?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=9a34bab2-7798-436b-b6b0-bd73678f5793"
+    },
+    {
+      "id": "3bxZhauuIU4ubctdRZwPYW",
+      "title": "Chan Chan",
+      "artist": "Buena Vista Social Club",
+      "genre": "son cubano",
+      "url": "https://open.spotify.com/track/3bxZhauuIU4ubctdRZwPYW?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=a089096c-5fbe-4f80-a363-94f75ef711b2"
+    },
+    {
+      "id": "4ZjeR1xiyz0Ipmkh0QytWT",
+      "title": "Una Noche Más",
+      "artist": "Yasmin Levy",
+      "genre": "sephardic folk",
+      "url": "https://open.spotify.com/track/4ZjeR1xiyz0Ipmkh0QytWT?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=947d0b63-f08f-4000-badc-f0112f82e889"
+    },
+    {
+      "id": "32BSP1ZPvuNLHuKVgyixU7",
+      "title": "Gula Gula",
+      "artist": "Mari Boine",
+      "genre": "sámi joik",
+      "url": "https://open.spotify.com/track/32BSP1ZPvuNLHuKVgyixU7?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7d03bc15-81dd-48f1-9266-e5d536f99c73"
+    },
+    {
+      "id": "0O7xFEqePrcTUgOi4qe0uB",
+      "title": "Inner City Life",
+      "artist": "Goldie",
+      "genre": "jungle",
+      "url": "https://open.spotify.com/track/0O7xFEqePrcTUgOi4qe0uB?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=126203e2-2305-4fad-841f-2d2e6aa5e7e8"
+    },
+    {
+      "id": "2u7vy4E7raAt291mJwxxK4",
+      "title": "Brown Rice",
+      "artist": "Don Cherry",
+      "genre": "spiritual jazz",
+      "url": "https://open.spotify.com/track/2u7vy4E7raAt291mJwxxK4?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=909c88dc-0bcb-49c4-bc0d-8eac1a80b2ee"
+    },
+    {
+      "id": "1MIwRUsj23h7cYn6mNiqHw",
+      "title": "Perpetuum Mobile",
+      "artist": "Penguin Cafe Orchestra",
+      "genre": "chamber folk",
+      "url": "https://open.spotify.com/track/1MIwRUsj23h7cYn6mNiqHw?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=035ff42c-3d0d-4326-b4ea-cc8c0175bb18"
+    },
+    {
+      "id": "7m2iqOIBuCT0XvMkv4wYNv",
+      "title": "Requiem for Dying Mothers, Pt. 2",
+      "artist": "Stars Of The Lid",
+      "genre": "drone",
+      "url": "https://open.spotify.com/track/7m2iqOIBuCT0XvMkv4wYNv?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=eaaea0fc-d3e2-4f42-953d-1dc1ae7dbf87"
+    },
+    {
+      "id": "0lJciqmtpBtKSvLxDTpVc0",
+      "title": "Yala",
+      "artist": "Oumou Sangaré",
+      "genre": "wassoulou",
+      "url": "https://open.spotify.com/track/0lJciqmtpBtKSvLxDTpVc0?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=13f7d057-9a08-4069-b0af-70753b1dff51"
+    },
+    {
+      "id": "4TlDq3jEpOfDl6Sdx8y4ru",
+      "title": "Sonido Amazónico",
+      "artist": "Los Mirlos",
+      "genre": "chicha",
+      "url": "https://open.spotify.com/track/4TlDq3jEpOfDl6Sdx8y4ru?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=59d036b2-663a-4796-b693-377bbd79b062"
+    },
+    {
+      "id": "45N4UxKmA2X5lo4CIeNrJJ",
+      "title": "Dilruba",
+      "artist": "Niyaz",
+      "genre": "persian electronic",
+      "url": "https://open.spotify.com/track/45N4UxKmA2X5lo4CIeNrJJ?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=25d01c99-7c55-4774-910b-86f39f087967"
+    },
+    {
+      "id": "0OXEH9T6QSQCrmnjdtpf4P",
+      "title": "Helvegen",
+      "artist": "Wardruna",
+      "genre": "nordic folk",
+      "url": "https://open.spotify.com/track/0OXEH9T6QSQCrmnjdtpf4P?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ed293354-a061-4366-9ea1-2d62883fa65a"
+    },
+    {
+      "id": "5xcunlfaZvD9BDQsLONI7A",
+      "title": "HALCYON + ON + ON",
+      "artist": "Orbital",
+      "genre": "ambient techno",
+      "url": "https://open.spotify.com/track/5xcunlfaZvD9BDQsLONI7A?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=82f156d6-4173-4a71-9378-d367e63d315f"
+    },
+    {
+      "id": "6fiG1M6mhrH82dgNwlRjJ1",
+      "title": "Thème de Yoyo",
+      "artist": "Art Ensemble Of Chicago",
+      "genre": "free jazz",
+      "url": "https://open.spotify.com/track/6fiG1M6mhrH82dgNwlRjJ1?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=461cc71f-c0c9-4b6b-965a-700a00700aeb"
+    },
+    {
+      "id": "421Gp1eSmOIcD6alTWowFR",
+      "title": "O Superman",
+      "artist": "Laurie Anderson",
+      "genre": "art pop",
+      "url": "https://open.spotify.com/track/421Gp1eSmOIcD6alTWowFR?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=69c09407-4629-40ee-8d5b-40c8224c99eb"
+    },
+    {
+      "id": "2XsW8N3mMRD5blv4KGNHq6",
+      "title": "Police & Thieves",
+      "artist": "Junior Murvin",
+      "genre": "roots reggae",
+      "url": "https://open.spotify.com/track/2XsW8N3mMRD5blv4KGNHq6?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=56a751d0-b390-4cec-a964-c562c32fa5e0"
+    },
+    {
+      "id": "3ucN9Vc0Dx7F7EHXYRdiQN",
+      "title": "Nterini",
+      "artist": "Fatoumata Diawara",
+      "genre": "mandé folk",
+      "url": "https://open.spotify.com/track/3ucN9Vc0Dx7F7EHXYRdiQN?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f53714db-8d7a-4a5c-9e1b-909e79adda95"
+    },
+    {
+      "id": "2zSTvC7IA8EiD4cvo4VdVr",
+      "title": "A Cidade",
+      "artist": "Chico Science, Nação Zumbi",
+      "genre": "manguebeat",
+      "url": "https://open.spotify.com/track/2zSTvC7IA8EiD4cvo4VdVr?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=7c402a2e-e5b4-47e9-a166-6e9739bb7f3b"
+    },
+    {
+      "id": "7kzhdwCg36NR0WphxVkorA",
+      "title": "Wenu Wenu",
+      "artist": "Omar Souleyman",
+      "genre": "dabke",
+      "url": "https://open.spotify.com/track/7kzhdwCg36NR0WphxVkorA?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=9cfab249-0876-45f9-bda9-c7ca2f65b0dc"
+    },
+    {
+      "id": "4x2qXi2jEmZNHjmNVegnPD",
+      "title": "Bebê",
+      "artist": "Hermeto Pascoal",
+      "genre": "brazilian jazz",
+      "url": "https://open.spotify.com/track/4x2qXi2jEmZNHjmNVegnPD?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0d01e7f7-1a02-478b-9da7-04ce060df27c"
+    },
+    {
+      "id": "5zh23oMbATQlWbwEe5U0KG",
+      "title": "Papua New Guinea",
+      "artist": "The Future Sound Of London",
+      "genre": "breakbeat",
+      "url": "https://open.spotify.com/track/5zh23oMbATQlWbwEe5U0KG?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=cfbe00e0-8106-404d-b651-593d2c6b0f01"
+    },
+    {
+      "id": "2EYLIdBeJZrQqFA0xkzQnu",
+      "title": "Soul Vibrations",
+      "artist": "Dorothy Ashby",
+      "genre": "soul jazz",
+      "url": "https://open.spotify.com/track/2EYLIdBeJZrQqFA0xkzQnu?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=0a45a61d-340d-4930-99fc-dc387ec65d53"
+    },
+    {
+      "id": "2lkh1mbZ6WoOgfD8J7GZqx",
+      "title": "U.F.O",
+      "artist": "ESG",
+      "genre": "dance punk",
+      "url": "https://open.spotify.com/track/2lkh1mbZ6WoOgfD8J7GZqx?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=f1ed0c7b-0ec1-4a9f-80f6-cb61e4581e43"
+    },
+    {
+      "id": "76URkCGqurLPvk0fDONskj",
+      "title": "Jah Jah Dub",
+      "artist": "King Tubby",
+      "genre": "dub",
+      "url": "https://open.spotify.com/track/76URkCGqurLPvk0fDONskj?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=70b880e1-473c-4f10-9f25-04b84e45c582"
+    },
+    {
+      "id": "6A4M7vPiuL9Kqz5WXCidAo",
+      "title": "Bra",
+      "artist": "Cymande",
+      "genre": "funk",
+      "url": "https://open.spotify.com/track/6A4M7vPiuL9Kqz5WXCidAo?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=b07d4c01-e9d8-4cb0-8749-a9da07bc17b5"
+    },
+    {
+      "id": "7rud54XCjLv3AQbaUAtxU1",
+      "title": "Não Adianta",
+      "artist": "Trio Mocoto",
+      "genre": "samba rock",
+      "url": "https://open.spotify.com/track/7rud54XCjLv3AQbaUAtxU1?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=1f19397f-82c9-4b3b-98e2-a72af74656bc"
+    },
+    {
+      "id": "3lknNPO6RMGM9FMdkEHtBC",
+      "title": "Cemalim",
+      "artist": "Erkin Koray",
+      "genre": "anatolian rock",
+      "url": "https://open.spotify.com/track/3lknNPO6RMGM9FMdkEHtBC?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=ffcc24d5-9636-471b-b90c-76a774d7db1a"
+    },
+    {
+      "id": "7oJgLeTIETiDEqRFaWbS3k",
+      "title": "The Poet",
+      "artist": "Tigran Hamasyan",
+      "genre": "armenian jazz",
+      "url": "https://open.spotify.com/track/7oJgLeTIETiDEqRFaWbS3k?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=4c580b4d-81ac-4014-996b-610598aa733e"
+    },
+    {
+      "id": "15TeVse95M39M1iB5vrhhh",
+      "title": "Let It Go",
+      "artist": "DJ Rashad",
+      "genre": "footwork",
+      "url": "https://open.spotify.com/track/15TeVse95M39M1iB5vrhhh?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=4081d3ee-a817-462d-8194-a89c449c7175"
+    },
+    {
+      "id": "3teQ8pkzhuw4JILPFUADIu",
+      "title": "You Goin' Miss Your Candyman",
+      "artist": "Terry Callier",
+      "genre": "folk soul",
+      "url": "https://open.spotify.com/track/3teQ8pkzhuw4JILPFUADIu?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=bd5d59c3-5a95-43d6-8bc4-03475cdff1f0"
+    },
+    {
+      "id": "6AxOTs5VdrqfKOhuKEBfVO",
+      "title": "Contort Yourself",
+      "artist": "James Chance & The Contortions",
+      "genre": "no wave",
+      "url": "https://open.spotify.com/track/6AxOTs5VdrqfKOhuKEBfVO?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=8b375ec8-5c75-4ed2-8dfa-e5d4143c612c"
+    },
+    {
+      "id": "4IKFqkY2q7b98PI7L5Lias",
+      "title": "Secret Agent",
+      "artist": "Tony Allen",
+      "genre": "afrobeat",
+      "url": "https://open.spotify.com/track/4IKFqkY2q7b98PI7L5Lias?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=eed9a01f-10f9-428c-86d8-13ea30f5e9e7"
+    },
+    {
+      "id": "7EQDV7K8ZrFiEYJmK7QVuS",
+      "title": "La Llorona",
+      "artist": "Lila Downs",
+      "genre": "mexican folk",
+      "url": "https://open.spotify.com/track/7EQDV7K8ZrFiEYJmK7QVuS?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=89473331-006f-4f00-b77b-6e0b2b4cdbeb"
+    },
+    {
+      "id": "5XvILJ9gHHXGY9FckSEXGn",
+      "title": "Raga Jog",
+      "artist": "Ravi Shankar",
+      "genre": "hindustani classical",
+      "url": "https://open.spotify.com/track/5XvILJ9gHHXGY9FckSEXGn?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=fdc9a631-695f-4c4a-8639-7a2a5f3d4b1b"
+    },
+    {
+      "id": "1a9maLxqpx3cxjY1lTj62B",
+      "title": "Midnight In A Perfect World",
+      "artist": "DJ Shadow",
+      "genre": "instrumental hip hop",
+      "url": "https://open.spotify.com/track/1a9maLxqpx3cxjY1lTj62B?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=c27ad874-c15b-4929-ba90-75b63e828adc"
+    },
+    {
+      "id": "2QHFSR7VUZZfRRwZycKqSa",
+      "title": "Love Theme From Spartacus - Remastered 2023",
+      "artist": "Yusef Lateef",
+      "genre": "jazz",
+      "url": "https://open.spotify.com/track/2QHFSR7VUZZfRRwZycKqSa?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=9420cc76-065c-45b8-b932-4d7c04fd79f7"
+    }
+  ]
+}

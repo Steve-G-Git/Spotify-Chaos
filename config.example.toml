@@ -1,0 +1,27 @@
+[spotify]
+redirect_uri = "http://127.0.0.1:8765/callback"
+# market = "US" # Optional; set your Spotify market if needed.
+
+[chaos]
+data_dir = "data"
+token_path = "data/token.json"
+log_level = "INFO"
+
+[exclusions]
+# Blue October is also always excluded in code, including collaborations.
+artists = ["Blue October"]
+artist_ids = []
+
+[familiarity]
+# Evidence rules, not claims of liking or completed playback.
+min_listen_seconds = 30
+recent_days = 90
+min_qualifying_plays = 3
+min_qualifying_days = 2
+min_recent_plays = 1
+
+[cooldowns]
+# Eligible at this many Denver date boundaries after a Chaos appearance.
+# Zero disables that window, while same-day/yesterday exact-track bans remain.
+artist_days = 7
+track_days = 30

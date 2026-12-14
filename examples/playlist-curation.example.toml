@@ -1,0 +1,13 @@
+# Copy this file into private/ before adding any personal data.
+# All IDs in the comments are invented placeholders.
+
+[artist_genres]
+# A000000000000000000001 = "alternative rock"
+
+[track_genres]
+# T000000000000000000001 = "acoustic folk"
+
+[discoveries]
+# Replace the empty arrays with Spotify track IDs copied from track URLs.
+adjacent_discoveries = []
+wildcards = []
