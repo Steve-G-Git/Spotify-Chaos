@@ -2,7 +2,7 @@
 
 A Python application being built to create a daily, carefully varied 90-track Spotify playlist at 04:20 America/Denver.
 
-**Current milestone (0.34.0).** The [discovery reserve](docs/windows-daily-schedule.md#rank-and-refill-adjacent-discoveries) prioritizes adjacent tracks by genres in the local listening history and connections between styles. The refill helper lets you set a per-batch catalog request limit.
+**Current milestone (0.40.0).** The [discovery reserve](docs/windows-daily-schedule.md#rank-and-refill-adjacent-discoveries) prioritizes adjacent tracks by genres in the local listening history and connections between styles. The refill helper lets you set a per-batch catalog request limit.
 
 The database is now **schema version 2**, adding artist-credit snapshots for Chaos appearances while preserving existing listening history. **Back up an existing database locally before running `history-init` to migrate it.** The new `history-backup` command creates a consistent SQLite backup without overwriting a destination or changing the source. Dependencies are unchanged. Profiles and assessments remain read-only and use no OAuth or Spotify requests.
 

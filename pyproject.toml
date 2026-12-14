@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spotify-chaos"
-version = "0.34.0"
+version = "0.40.0"
 description = "Spotify Chaos 2.0: a staged, testable personal music discovery application"
 readme = "README.md"
 requires-python = ">=3.12"
