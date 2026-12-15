@@ -45,6 +45,7 @@ class Curation:
     tracks: dict[str, str] = field(default_factory=dict)
     artists: dict[str, str] = field(default_factory=dict)
     discoveries: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    search_genres: dict[str, tuple[str, str]] = field(default_factory=dict)
 
 
 def read_curation(path: Path | None) -> Curation:
@@ -138,7 +139,9 @@ def _prefer_history_off_cooldown(
 
 
 def _curated_genre(curation: Curation, track_id: str, primary_artist_id: str | None) -> str:
-    return curation.tracks.get(track_id, curation.artists.get(primary_artist_id, "unknown"))
+    hint = curation.search_genres.get(track_id)
+    fallback = hint[1] if hint and hint[0] == primary_artist_id else "unknown"
+    return curation.tracks.get(track_id, curation.artists.get(primary_artist_id, fallback))
 
 
 def _order_cold_history(

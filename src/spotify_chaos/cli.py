@@ -31,6 +31,8 @@ from .cooldowns import CooldownIndex
 from .decision_models import ChaosAppearance, TrackIdentity
 from .errors import ChaosError
 from .familiarity import score_history
+from .growth import grow
+from .growth_store import effective_curation
 from .history import HistoryStore, backup_history_database
 from .history_assessment import assess_history
 from .history_import import discover_history_files, parse_history_file
@@ -53,10 +55,10 @@ from .playlist_pool import (
     is_known_blocked_discovery,
     pool_entries,
     prepare_pool,
-    read_curation,
 )
 from .playlist_schedule import MAX_RESERVE_HEADROOM, run_scheduled_playlist, scheduled_publish_at
 from .publication_journal import PublicationJournal, daily_publish_lock
+from .recent import recent_auth, sync_recent
 
 _PLAYLIST_ACCOUNT_SCOPES = (
     "user-library-modify",
@@ -249,6 +251,26 @@ def parser() -> argparse.ArgumentParser:
     auth.add_argument("--no-browser", action="store_true", help="Open the displayed URL yourself")
     auth.add_argument(
         "--timeout", type=int, default=180, help="Callback timeout in seconds (10..600)"
+    )
+    recent = commands.add_parser(
+        "recent-auth", help="Authorize read-only recent playback separately"
+    )
+    recent.add_argument("--no-browser", action="store_true")
+    recent.add_argument("--timeout", type=_bounded_integer(10, 600), default=180)
+    commands.add_parser("history-sync", help="Collect recent playback without changing familiarity")
+    growth = commands.add_parser(
+        "playlist-grow",
+        help="Collect recent playback and expand the local reserve without publishing",
+    )
+    growth.add_argument("--curation", type=Path, required=True)
+    growth.add_argument(
+        "--request-budget",
+        type=_bounded_integer(0, 100),
+        default=10,
+        help="Catalog attempts including search (0 for offline forecast only). Sync uses up to 5 additional reads.",
+    )
+    growth.add_argument(
+        "--skip-sync", action="store_true", help="Use existing local listening data"
     )
     test_auth = commands.add_parser(
         "playlist-test-auth", help="Authorize playlist publication separately from catalog access"
@@ -505,7 +527,6 @@ def _prepare_playlist_pool(
     simulated_appearances: tuple[ChaosAppearance, ...] = (),
     check_existing_history: bool = False,
 ):
-    curation = read_curation(args.curation)
     as_of = args.as_of if args.as_of is not None else playlist_date()
     try:
         target = args.target_date if args.target_date is not None else as_of + timedelta(days=1)
@@ -513,6 +534,7 @@ def _prepare_playlist_pool(
         raise PlanError("The target date exceeds the calendar range.") from None
     if target <= as_of:
         raise PlanError("The target date must be after the evidence cutoff date.")
+    curation = effective_curation(settings, args.curation, as_of)
     audit = args.command == "playlist-reserve-audit"
     fresh_through = (
         scheduled_publish_at(target).timestamp()
@@ -1060,6 +1082,41 @@ def _run_scheduled(args: argparse.Namespace, settings: Settings) -> int:
     return code
 
 
+def _run_growth(args: argparse.Namespace, settings: Settings) -> int:
+    now = denver_now()
+    today = playlist_date(now)
+    start = today if now < scheduled_publish_at(today) else today + timedelta(days=1)
+    options = parser().parse_args(["playlist-reserve-audit", "--curation", str(args.curation)])
+    try:
+        report = grow(
+            settings,
+            options,
+            start,
+            auth=AuthManager(settings),
+            budget=args.request_budget,
+            sync=not args.skip_sync,
+            evaluate=_evaluate_daily_dry_run,
+            verified_count=_forecast_verified_count,
+        )
+    except ChaosError as error:
+        report = {
+            "mode": "PLAYLIST_GROWTH",
+            "status": "BLOCKED",
+            "reason": str(error),
+            "playlist_created": False,
+        }
+        if isinstance(error, SpotifyAPIError):
+            report["spotify_http_status"] = error.status
+    report["started_at"] = now.isoformat(timespec="seconds")
+    if args.request_budget:
+        folder = settings.data_dir / "growth-runs"
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with (folder / f"{today.isoformat()}.jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps(report) + "\n")
+    print(json.dumps(report, indent=2))
+    return 2 if report["status"] in {"BLOCKED", "SPOTIFY_STOPPED", "JOURNAL_BLOCKED"} else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     command_parser = parser()
     args = command_parser.parse_args(argv)
@@ -1135,6 +1192,15 @@ def main(argv: list[str] | None = None) -> int:
         }:
             return _run_history(args, settings)
         settings.validate_for_auth()
+        if args.command == "recent-auth":
+            recent_auth(settings).authorize(open_browser=not args.no_browser, timeout=args.timeout)
+            print("Recent playback authorization saved separately. Next run history-sync.")
+            return 0
+        if args.command == "history-sync":
+            print(json.dumps(sync_recent(settings), indent=2))
+            return 0
+        if args.command == "playlist-grow":
+            return _run_growth(args, settings)
         if args.command == "playlist-test-auth":
             _playlist_test_auth(settings, public=args.public).authorize(
                 open_browser=not args.no_browser, timeout=args.timeout

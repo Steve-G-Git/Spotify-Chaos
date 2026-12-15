@@ -4,10 +4,9 @@ import argparse
 import json
 from collections import Counter
 from datetime import timedelta
-from functools import partial
-from itertools import chain
 from pathlib import Path
 
+from spotify_chaos import reserve
 from spotify_chaos.auth import AuthError, AuthManager
 from spotify_chaos.catalog import CatalogClient, SpotifyAPIError
 from spotify_chaos.catalog_verification import CatalogCache, CatalogProjection
@@ -18,18 +17,9 @@ from spotify_chaos.cli import (
 )
 from spotify_chaos.clock import playlist_date
 from spotify_chaos.config import load_settings
-from spotify_chaos.cooldowns import CooldownIndex
-from spotify_chaos.decision_models import ChaosAppearance
 from spotify_chaos.errors import ChaosError
-from spotify_chaos.familiarity import score_history
-from spotify_chaos.history import HistoryStore
 from spotify_chaos.playlist_plan import CATEGORY_TARGETS
-from spotify_chaos.playlist_pool import (
-    is_known_blocked_discovery,
-    pool_entries,
-    prepare_pool,
-    read_curation,
-)
+from spotify_chaos.playlist_pool import prepare_pool
 
 DEFAULT_REQUEST_BUDGET = 40
 FORECAST_DAYS = 7
@@ -37,75 +27,14 @@ MODE = "RESERVE_REFILL"
 
 
 def find_gap(options, settings, start):
-    reports = {}
-    simulated = ()
-    for offset in range(FORECAST_DAYS):
-        day = start + timedelta(days=offset)
-        report, tracks = _evaluate_daily_dry_run(options, settings, day, simulated)
-        reports[day] = report
-        if report["status"] == "VALIDATED":
-            simulated += tuple(
-                ChaosAppearance(day.toordinal(), day, "planned", track) for track in tracks
-            )
-        elif not (
-            report["status"] == "ALREADY_JOURNALED"
-            and not simulated
-            and _forecast_verified_count(options, settings, day)
-        ):
-            return day, reports, simulated
-    return None, reports, simulated
-
-
-def artist_gaps(report):
-    gaps = {}
-    for row in report.get("primary_artist_shortfalls", ()):
-        categories = row["categories"]
-        gap = row["artists_needed"] - row["artists_available"]
-        share = (gap + len(categories) - 1) // len(categories)
-        for category in categories:
-            gaps[category] = max(gaps.get(category, 0), share)
-    return gaps
-
-
-def prepare_refresh(options, settings, day, simulated, projection, gaps):
-    curation = read_curation(options.curation)
-    with HistoryStore(settings.data_dir / "history.sqlite3", settings, read_only=True) as store:
-        store.initialize(allow_migration=False)
-        if store.has_playlist_run(day):
-            raise ChaosError("A daily run already exists for the candidate refill date.")
-        cooldowns = CooldownIndex(
-            chain(store.iter_chaos_appearances(), simulated),
-            settings,
-            target_date=day,
-            policy=settings.cooldowns,
-        )
-        evidence = score_history(
-            store, settings, as_of=day - timedelta(days=1), policy=settings.familiarity
-        )
-    entries = pool_entries(
-        evidence.tracks,
-        curation,
-        depth=options.depth,
-        history_depth=options.history_depth,
-        diversify_history=options.diversify_history,
-        cooldowns=cooldowns,
-        reserve_cache=projection,
-        reserve_cooldowns=cooldowns,
-        is_discovery_track_blocked=partial(
-            is_known_blocked_discovery, cooldowns=cooldowns, cache=projection
-        ),
+    return reserve.find_gap(
+        options,
+        settings,
+        start,
+        evaluate=_evaluate_daily_dry_run,
+        verified_count=_forecast_verified_count,
+        days=FORECAST_DAYS,
     )
-    # Allocate early checks proportionally across the first day's gaps.
-    considered = Counter()
-    ranked = []
-    for order, entry in enumerate(entries):
-        category = entry.category
-        if category not in gaps or projection.read(entry.track_id) is not None:
-            continue
-        considered[category] += 1
-        ranked.append((considered[category] / gaps[category], order, entry))
-    missing = tuple(entry for _, _, entry in sorted(ranked))
-    return missing, curation, cooldowns
 
 
 def refill(curation_path, request_budget, *, batch_size=10, config=None):
@@ -150,14 +79,14 @@ def refill(curation_path, request_budget, *, batch_size=10, config=None):
     outcomes = {category: Counter() for category in CATEGORY_TARGETS}
     while day is not None:
         before = reports[day]
-        gaps = artist_gaps(before)
+        gaps = reserve.artist_gaps(before)
         if before["status"] != "BLOCKED" or not gaps:
             result.update(status="NO_TARGETED_ARTIST_SHORTFALL", reason=before.get("stop_reason"))
             break
         if client.requests_sent >= request_budget:
             result["status"] = "REQUEST_BUDGET_REACHED"
             break
-        missing, curation, cooldowns = prepare_refresh(
+        missing, curation, cooldowns = reserve.prepare_refresh(
             options, settings, day, simulated, projection, gaps
         )
         entries = tuple(item for item in missing if item.track_id not in checked)[

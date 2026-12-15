@@ -39,6 +39,16 @@ def _catalog_name(value: object) -> bool:
     )
 
 
+def valid_search_genre(genre: str) -> bool:
+    return (
+        isinstance(genre, str)
+        and 1 <= len(genre) <= 80
+        and genre.strip().casefold() not in {"", "unknown"}
+        and genre.isprintable()
+        and re.fullmatch(r"[\w &.'()+/-]+", genre) is not None
+    )
+
+
 class TokenProvider(Protocol):
     def get_access_token(self, force_refresh: bool = False) -> str: ...
 
@@ -130,7 +140,7 @@ class CatalogClient:
 
     def _get(self, path: str, params: dict) -> dict:
         # A caller can never redirect a bearer token to a response-provided URL.
-        if path != "/search" and not (
+        if path not in {"/search", "/me", "/me/player/recently-played"} and not (
             path.startswith("/tracks/") and SPOTIFY_ID.fullmatch(path.removeprefix("/tracks/"))
         ):
             raise ValueError("Unsupported catalog endpoint.")
@@ -235,6 +245,36 @@ class CatalogClient:
             artists.append(Artist(artist_id, name))
         return CatalogTrack(track_id, item["uri"], item["name"], tuple(artists))
 
+    def current_user_id(self) -> str:
+        """Bind read-only playback observations to the consenting account."""
+        profile = self._get("/me", {})
+        value = profile.get("account_id", profile.get("id"))
+        if (
+            not isinstance(value, str)
+            or not 1 <= len(value) <= 256
+            or not value.isprintable()
+            or any(char.isspace() for char in value)
+        ):
+            raise SpotifyAPIError("Spotify did not return a valid account identifier.")
+        return value
+
+    def recently_played(self, *, before: int | None = None) -> dict:
+        """Read a single page. Never follow a response-provided URL."""
+        params = {"limit": 50}
+        if before is not None:
+            if type(before) is not int or before <= 0:
+                raise ValueError("Expected a positive playback cursor.")
+            params["before"] = before
+        return self._get("/me/player/recently-played", params)
+
+    def search_genre(self, genre: str, *, offset: int = 0) -> list[CatalogTrack]:
+        """Get one page of discovery leads. Each still needs an exact lookup."""
+        if not valid_search_genre(genre):
+            raise ValueError("Expected a valid genre label.")
+        if type(offset) is not int or not 0 <= offset <= 990 or offset % 10:
+            raise ValueError("Expected a page offset of 0, 10, ..., 990.")
+        return self._search_tracks(f'genre:"{genre}"', limit=10, offset=offset, pages=1)
+
     def lookup_track(self, track_id: str) -> TrackLookup:
         """Look up one exact recording in the authorized user's market."""
         if not isinstance(track_id, str) or not SPOTIFY_ID.fullmatch(track_id):
@@ -277,14 +317,18 @@ class CatalogClient:
         Search presence is catalog evidence only, not proof of playback or familiarity.
         Spotify's current 10-result maximum is applied to each request.
         """
+        return self._search_tracks(query, limit=limit, offset=0, pages=20)
+
+    def _search_tracks(
+        self, query: str, *, limit: int, offset: int, pages: int
+    ) -> list[CatalogTrack]:
         if not query.strip() or len(query) > 500:
             raise ValueError("Search query must contain 1..500 characters.")
         if not 1 <= limit <= 100:
             raise ValueError("Result limit must be 1..100.")
         tracks: list[CatalogTrack] = []
         seen: set[str] = set()
-        offset = 0
-        for _ in range(20):
+        for page_number in range(pages):
             params = {
                 "q": query,
                 "type": "track",
@@ -308,6 +352,8 @@ class CatalogClient:
                 tracks.append(track)
                 if len(tracks) == limit:
                     return tracks
+            if page_number + 1 == pages:
+                break
             next_url = page.get("next")
             if not next_url or not items:
                 break

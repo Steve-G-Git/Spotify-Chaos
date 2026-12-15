@@ -2,7 +2,9 @@
 
 Spotify Chaos builds a daily mix of **90 to 100 tracks** for 04:20 America/Denver.
 
-**Current milestone (0.41.0).** Artists can return after four Denver dates and exact tracks after seven by default. The [reserve refill](docs/windows-daily-schedule.md#rank-and-refill-adjacent-discoveries) checks another batch when a category runs short. Scheduled runs can pick up [new listening exports](docs/history-import.md#scheduled-history-inbox) from a private folder.
+**Current milestone (0.42.0).** The optional [automatic growth task](docs/automatic-growth.md) checks recent playback, finds additional songs by genre, and targets artist shortages before the next daily mix. Spotify reports when a track played. Extended exports still provide the listening duration required for favorites and rediscoveries.
+
+Artists can return after four Denver dates and exact tracks after seven by default. The [reserve refill](docs/windows-daily-schedule.md#rank-and-refill-adjacent-discoveries) checks another batch when a category runs short. Scheduled runs can pick up [new listening exports](docs/history-import.md#scheduled-history-inbox) from a private folder.
 
 The database is now **schema version 2**, adding artist-credit snapshots for Chaos appearances while preserving existing listening history. **Back up an existing database locally before running `history-init` to migrate it.** The new `history-backup` command creates a consistent SQLite backup without overwriting a destination or changing the source. Dependencies are unchanged. Profiles and assessments remain read-only and use no OAuth or Spotify requests.
 

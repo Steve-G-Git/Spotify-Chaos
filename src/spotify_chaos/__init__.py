@@ -1,3 +1,3 @@
 """Spotify Chaos 2.0: local history, evidence profiles, and read-only API access."""
 
-__version__ = "0.41.0"
+__version__ = "0.42.0"

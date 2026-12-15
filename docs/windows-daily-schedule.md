@@ -5,6 +5,12 @@ per Denver date, beginning at 04:20 America/Denver. It uses the Python virtual
 environment, listening history, curation, and Spotify authorization already
 on your PC. Run the commands below from your Spotify Chaos project folder.
 
+## Optional background collection
+
+Follow [Automatic growth](automatic-growth.md) to try one read-only pass
+or add the two-hour growth task. It uses separate recent-playback consent
+and leaves the publisher and evening warmup schedules unchanged.
+
 ## Preview an unattended run
 
 ```powershell

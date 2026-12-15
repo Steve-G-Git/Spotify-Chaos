@@ -1,5 +1,21 @@
 # Validation record
 
+## Optional background growth in version 0.42.0
+
+The offline suite passed 832 tests on Linux with Python 3.12.14 and 3.13.5.
+Ruff lint, formatting and dependency checks passed. The integration tests
+use synthetic exports and mocked Spotify responses. They check separate
+recent-playback authorization, duplicate playback pages, unchanged
+duration-qualified history, genre search, expiring catalog entries,
+quota stops, and recovery across passes. In one fixture the initial
+shortage grew by one after sync identified a discovery as heard. A new
+genre search candidate and 22 exact checks then covered that date.
+
+PowerShell 7 exercised the growth installer against a simulated scheduler,
+including preview, registration and removal. Windows Task Scheduler, the
+new Spotify grant and live growth still need verification on the owner's
+computer. The [Windows guide](automatic-growth.md) covers that first run.
+
 ## Rotation and reserve growth in version 0.41.0
 
 On Linux with Python 3.12 the offline suite passed 777 tests. Ruff lint

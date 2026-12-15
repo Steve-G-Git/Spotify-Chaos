@@ -28,8 +28,8 @@ All paths below are relative to `https://api.spotify.com/v1`.
 | --- | --- | --- |
 | Catalog discovery | `GET /search`, maximum 10 results per type, default 5; offset at most 1000 | 1 |
 | Verify a track | `GET /tracks/{id}` | Catalog verification (0.5.0) |
-| Current account | `GET /me` | Later |
-| Genuine listening evidence | `GET /me/top/{type}`, `GET /me/player/recently-played` | Later |
+| Current account | `GET /me` | Publication and recent playback account binding |
+| Recent playback observations | `GET /me/player/recently-played` | Optional [automatic growth](automatic-growth.md), 0.42.0 |
 | Find owned playlists | `GET /me/playlists`, paginate all results | Later |
 | Create playlist | `POST /me/playlists` | Later, requires live-test approval |
 | Upload ordered tracks | `POST /playlists/{id}/items`, at most 100 items | Later |
