@@ -399,7 +399,7 @@ def _prioritize_provisional_plan(
         return entries, ()
     candidates = tuple(prior)
     try:
-        plan = select_plan(candidates, cooldowns)
+        plan = select_plan(candidates, cooldowns, allow_bonus=False)
         validate_plan(plan, candidates, cooldowns)
     except (PlanError, HistoryError):
         return entries, ()
@@ -549,7 +549,10 @@ def prepare_pool(
                 else:
                     catalog_enabled = False
     confirm_authorization()
+    distinct_artists = len(set().union(*primary_artists.values()))
     report = {
+        "distinct_primary_artist_count": distinct_artists,
+        "minimum_artist_shortfall": max(0, PLAYLIST_SIZE - distinct_artists),
         "category_status_counts": {
             category: dict(outcomes) for category, outcomes in counts.items()
         },

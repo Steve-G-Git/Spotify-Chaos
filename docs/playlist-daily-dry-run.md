@@ -1,6 +1,6 @@
 # Daily playlist dry run
 
-Version 0.13.0 validates a cached 90-track plan for one date without making
+The daily dry run validates a cached plan of 90 to 100 tracks for one date without making
 Spotify requests. The default target is today's date in America/Denver. The
 evidence cutoff is the preceding Denver calendar date. Run the command from
 the project directory:

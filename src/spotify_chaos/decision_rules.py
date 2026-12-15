@@ -28,8 +28,8 @@ class FamiliarityPolicy:
 
 @dataclass(frozen=True)
 class CooldownPolicy:
-    artist_days: int = 7
-    track_days: int = 30
+    artist_days: int = 4
+    track_days: int = 7
 
     def __post_init__(self) -> None:
         for name in ("artist_days", "track_days"):

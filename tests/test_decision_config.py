@@ -28,7 +28,7 @@ def test_rules_have_inspectable_defaults():
         "min_qualifying_days": 2,
         "min_recent_plays": 1,
     }
-    assert asdict(settings.cooldowns) == {"artist_days": 7, "track_days": 30}
+    assert asdict(settings.cooldowns) == {"artist_days": 4, "track_days": 7}
 
 
 def test_toml_rules_configure_without_changing_absolute_exclusion(tmp_path):

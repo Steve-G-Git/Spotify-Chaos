@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .catalog import SPOTIFY_ID
 from .clock import DENVER, denver_now, playlist_date
-from .playlist_plan import CATEGORY_TARGETS, PLAYLIST_SIZE, SEARCH_EXHAUSTED
+from .playlist_plan import CATEGORY_TARGETS, MAX_PLAYLIST_SIZE, PLAYLIST_SIZE, SEARCH_EXHAUSTED
 
 _RUN_AFTER = time(4, 20)
 _MAX_REFRESH_BATCHES = 7
@@ -39,6 +39,7 @@ _POOL_STATUSES = (
 )
 _DRY_RUN_STOP_REASONS = (
     "The eligible pool falls short of at least one category target.",
+    "The eligible pool falls short of the 90-track minimum.",
     SEARCH_EXHAUSTED,
     "No plan satisfies the category, artist, and genre rules in this pool.",
 )
@@ -166,16 +167,15 @@ def _refresh_options(
             deficits[singleton] = max(deficit, deficits.get(singleton, 0))
     if deficits:
         possible = {group: sum(misses[category] for category in group) for group in deficits}
-        if any(possible[group] < deficit for group, deficit in deficits.items()):
-            return 0, []
-        # A refresh outside a smaller deficient group cannot repair that group's shortage.
-        minimal = [group for group in deficits if not any(other < group for other in deficits)]
+        # The current shortlist may show only part of the unchecked bank.
+        # Each completed batch can reveal more candidates in the next window.
+        pending = [group for group in deficits if possible[group]]
         categories = [
             category
             for category in CATEGORY_TARGETS
-            if misses[category] and any(category in group for group in minimal)
+            if misses[category] and any(category in group for group in pending)
         ]
-        useful_attempts = sum(min(deficits[group] + 3, possible[group]) for group in minimal)
+        useful_attempts = sum(min(deficits[group] + 3, possible[group]) for group in pending)
         return min(request_budget, useful_attempts, sum(misses[c] for c in categories)), categories
 
     # Try the tightest categories first, giving others a turn if those batches stall.
@@ -222,8 +222,9 @@ def _reserve_refresh_options(
 
 
 def _publish_summary(
-    code: int, report: dict[str, object], target: str, *, recover: bool
+    code: int, report: dict[str, object], target: str, *, expected_tracks: int | None
 ) -> tuple[int, dict[str, object]]:
+    recover = expected_tracks is None
     status = report.get("status")
     facts: dict[str, object] = {"stage": "recovery" if recover else "publish"}
     if _is_report(report, "PLAYLIST_DAILY_PUBLISH", target):
@@ -235,12 +236,14 @@ def _publish_summary(
         if isinstance(playlist_id, str) and SPOTIFY_ID.fullmatch(playlist_id):
             facts["playlist_id"] = playlist_id
         verified_tracks = report.get("verified_tracks")
-        if type(verified_tracks) is int and 0 <= verified_tracks <= PLAYLIST_SIZE:
+        if type(verified_tracks) is int and 0 <= verified_tracks <= MAX_PLAYLIST_SIZE:
             facts["verified_tracks"] = verified_tracks
         if (
             code == 0
             and status == "VERIFIED"
-            and facts.get("verified_tracks") == PLAYLIST_SIZE
+            and type(verified_tracks) is int
+            and PLAYLIST_SIZE <= verified_tracks <= MAX_PLAYLIST_SIZE
+            and (recover or verified_tracks == expected_tracks)
             and facts.get("library_saved") is True
             and (
                 (recover and facts.get("recovery_only") is True and "profile_public" in facts)
@@ -344,11 +347,37 @@ def run_scheduled_playlist(
             and valid_report
             and dry_status == "VALIDATED"
             and type(track_count) is int
-            and track_count == PLAYLIST_SIZE
+            and PLAYLIST_SIZE <= track_count <= MAX_PLAYLIST_SIZE
         )
         eligible, primary_artists, unlabeled_artists, statuses = (
             _dry_run_counts(dry) if valid_report else ({}, {}, {}, {})
         )
+        distinct_artists = dry.get("distinct_primary_artist_count")
+        if (
+            valid_report
+            and type(distinct_artists) is int
+            and max(primary_artists.values(), default=0)
+            <= distinct_artists
+            <= sum(eligible.values())
+        ):
+            summary["distinct_primary_artist_count"] = distinct_artists
+            summary["minimum_artist_shortfall"] = max(0, PLAYLIST_SIZE - distinct_artists)
+        else:
+            summary.pop("distinct_primary_artist_count", None)
+            summary.pop("minimum_artist_shortfall", None)
+        categories = dry.get("category_counts")
+        summary.pop("category_counts", None)
+        if (
+            validated
+            and isinstance(categories, dict)
+            and categories.keys() == CATEGORY_TARGETS.keys()
+            and all(
+                type(value) is int and value >= CATEGORY_TARGETS[name]
+                for name, value in categories.items()
+            )
+            and sum(categories.values()) == track_count
+        ):
+            summary["category_counts"] = categories
         reserve_shortfalls = {
             category: target - primary_artists[category]
             for category, target in reserve_targets.items()
@@ -412,12 +441,14 @@ def run_scheduled_playlist(
             if preview:
                 return 0, summary | {"status": "ALREADY_JOURNALED", "stage": "dry_run"}
             code, report = run_command(["playlist-daily-publish", *date_args])
-            code, publication = _publish_summary(code, report, target_text, recover=True)
+            code, publication = _publish_summary(code, report, target_text, expected_tracks=None)
             return code, summary | publication
         if validated and not preview:
             summary["track_count"] = track_count
             code, report = run_command(["playlist-daily-publish", *pool_args, "--public"])
-            code, publication = _publish_summary(code, report, target_text, recover=False)
+            code, publication = _publish_summary(
+                code, report, target_text, expected_tracks=track_count
+            )
             return code, summary | publication
 
         batch_budget = (
@@ -434,10 +465,17 @@ def run_scheduled_playlist(
                     reserve_shortfalls, shared_reserve_shortfalls, statuses, batch_budget
                 )
             elif (
-                code == 2 and dry_status == "BLOCKED" and dry.get("stop_reason") != SEARCH_EXHAUSTED
+                valid_report
+                and code == 2
+                and dry_status == "BLOCKED"
+                and dry.get("stop_reason") != SEARCH_EXHAUSTED
             ):
                 refresh_budget, refresh_categories = _refresh_options(
-                    eligible_bound, statuses, batch_budget, no_progress, shortfalls
+                    eligible_bound,
+                    statuses,
+                    batch_budget,
+                    no_progress,
+                    shortfalls,
                 )
         if not refresh_budget:
             if validated:
@@ -497,6 +535,7 @@ def run_scheduled_playlist(
                 can_refresh = False
                 continue
             break
+        summary["refresh_batches"] = batch + 1
         can_refresh = used > 0
         pre_refresh_counts = {
             category: eligible_bound[category]
@@ -520,7 +559,7 @@ def run_scheduled_playlist(
     safe_reason = (
         reason
         if valid_report and dry_status == "BLOCKED" and reason in _DRY_RUN_STOP_REASONS
-        else "The dry run did not validate a 90-track plan."
+        else "The dry run did not validate a plan of at least 90 tracks."
     )
     return 2, summary | _failure_details(dry) | {
         "status": "BLOCKED",

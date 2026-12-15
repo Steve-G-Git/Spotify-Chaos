@@ -9,7 +9,7 @@ playlist. Since 0.15.0, the same journal transaction saves the ordered track
 identities and full artist credits. Recovery with that key only reads Spotify.
 
 After exact read-back and verification of the profile flag and library
-membership, the workflow records the 90 appearances in order with their
+membership, the workflow records all planned appearances in order with their
 complete artist credit snapshots. The history commit uses the existing
 schema version 2 and adds no listening events. Repeating an identical commit
 is safe. Starting in 0.18.1, a verified exact recording can retain its
@@ -45,7 +45,7 @@ if ($LASTEXITCODE -eq 0) {
 }
 ```
 
-For a hidden run, use `VERIFIED`, 90 verified tracks, `profile_public: false`, and
+For a hidden run, use `VERIFIED`, the planned number of verified tracks, `profile_public: false`, and
 `library_saved: true` as the API success criteria. Check playlist access
 separately in Spotify desktop. Starting in 0.18.0, a new run with a profile
 visibility mismatch attempts one correction on the empty playlist and reads
@@ -72,7 +72,7 @@ the account and library scopes, then stores authorization in
 
 For a new playlist, add `--public` to the daily publish command. The
 command creates it with `public: true` and verifies the setting alongside
-the same 90-track order and library membership. The journal remembers the
+the full track order and library membership. The journal remembers the
 setting and selects the corresponding authorization on recovery. Keep
 version 0.19.0 or newer to recover a public run. An existing date uses the
 visibility setting already recorded in its journal.

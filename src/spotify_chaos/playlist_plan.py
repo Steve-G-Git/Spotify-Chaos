@@ -18,6 +18,8 @@ CATEGORY_TARGETS = MappingProxyType(
     {"favorites": 20, "rediscoveries": 26, "adjacent_discoveries": 35, "wildcards": 9}
 )
 PLAYLIST_SIZE = sum(CATEGORY_TARGETS.values())
+# Preserve the single, journaled Spotify upload (up to 100 URIs).
+MAX_PLAYLIST_SIZE = 100
 SEARCH_EXHAUSTED = "Selection search budget exhausted before finding a valid plan."
 
 
@@ -97,8 +99,9 @@ def validate_plan(
     ordered_ids: tuple[str, ...], pool: tuple[Candidate, ...], cooldowns: CooldownIndex
 ) -> dict[str, int]:
     """Recheck the complete ordered ID list against its original candidate pool."""
-    if len(ordered_ids) != PLAYLIST_SIZE or len(set(ordered_ids)) != PLAYLIST_SIZE:
-        raise PlanError("Expected exactly 90 distinct Spotify track IDs.")
+    size = len(ordered_ids)
+    if not PLAYLIST_SIZE <= size <= MAX_PLAYLIST_SIZE or len(set(ordered_ids)) != size:
+        raise PlanError("Expected 90 to 100 distinct Spotify track IDs.")
     candidates = _index_pool(pool)
     counts: Counter[str] = Counter()
     credited_artists: set[str] = set()
@@ -116,7 +119,7 @@ def validate_plan(
             raise PlanError("Adjacent tracks share a genre.")
         previous_genre = genre
         counts[candidate.category] += 1
-    if counts != CATEGORY_TARGETS:
+    if any(counts[name] < target for name, target in CATEGORY_TARGETS.items()):
         raise PlanError("The plan has incorrect category counts.")
     return dict(counts)
 
@@ -277,16 +280,86 @@ def _select_constrained(
     return chosen if fill(tuple(domains), tuple(targets)) else None
 
 
+def _add_surplus(chosen: list[tuple[str, str]], groups: dict[str, list[_SelectionOption]]) -> None:
+    """Add bonuses only from surplus beyond at least one more full mix.
+
+    Set aside disjoint mixes from the current candidates before taking extras.
+    This is a conservative local check, not a guarantee of future availability.
+    No lookups or extra catalog attempts are made for bonus tracks.
+    """
+    by_id = {option.track_id: option for group in groups.values() for option in group}
+    if len(by_id) <= 2 * PLAYLIST_SIZE:
+        return
+    protected = set()
+    reserve = chosen
+    spare_mixes = 0
+    while True:
+        for track_id, _ in reserve:
+            protected.update(by_id[track_id].artist_ids)
+        remaining = {
+            name: [option for option in groups[name] if protected.isdisjoint(option.artist_ids)]
+            for name in CATEGORY_TARGETS
+        }
+        available = {item.primary_artist_id for group in remaining.values() for item in group}
+        if len(available) < PLAYLIST_SIZE:
+            break
+        # Never spend a full planning budget trying to earn optional tracks.
+        try:
+            spare = _select_constrained(
+                list(remaining.values()),
+                list(CATEGORY_TARGETS.values()),
+                (PLAYLIST_SIZE + 1) // 2,
+                PLAYLIST_SIZE * 2,
+            )
+        except _SearchBudgetExhausted:
+            return
+        if not spare:
+            break
+        reserve = spare
+        spare_mixes += 1
+
+    if not spare_mixes:
+        return
+    genres = Counter(genre for _, genre in chosen)
+    counts = Counter(CATEGORY_TARGETS)
+    while len(chosen) < MAX_PLAYLIST_SIZE:
+        # Prefer the least represented category relative to its base share.
+        limit = (len(chosen) + 2) // 2
+        for name in sorted(CATEGORY_TARGETS, key=lambda key: counts[key] / CATEGORY_TARGETS[key]):
+            option = next(
+                (
+                    item
+                    for item in remaining[name]
+                    if genres[item.genre] < limit and protected.isdisjoint(item.artist_ids)
+                ),
+                None,
+            )
+            if option is not None:
+                chosen.append((option.track_id, option.genre))
+                protected.update(option.artist_ids)
+                counts[name] += 1
+                genres[option.genre] += 1
+                break
+        else:
+            break
+
+
 def select_plan(
-    pool: tuple[Candidate, ...], cooldowns: CooldownIndex, *, search_budget: int = 20_000
+    pool: tuple[Candidate, ...],
+    cooldowns: CooldownIndex,
+    *,
+    search_budget: int = 20_000,
+    allow_bonus: bool = True,
 ) -> tuple[str, ...]:
-    """Choose exact category counts, then interleave genres deterministically."""
+    """Fill the required mix, add safe surplus tracks, then interleave all genres."""
     if type(search_budget) is not int or not 1 <= search_budget <= 100_000:
         raise PlanError("Selection search budget must be 1 through 100,000.")
     groups: dict[str, list[tuple[str, Candidate]]] = {name: [] for name in CATEGORY_TARGETS}
     for track_id, candidate in _index_pool(pool).items():
         if _eligible(candidate, cooldowns):
             groups[candidate.category].append((track_id, candidate))
+    if sum(map(len, groups.values())) < PLAYLIST_SIZE:
+        raise PlanError("The eligible pool falls short of the 90-track minimum.")
     if any(len(groups[name]) < target for name, target in CATEGORY_TARGETS.items()):
         raise PlanError("The eligible pool falls short of at least one category target.")
     categories = sorted(groups, key=lambda name: len(groups[name]) - CATEGORY_TARGETS[name])
@@ -375,6 +448,9 @@ def select_plan(
             raise PlanError(SEARCH_EXHAUSTED) from None
     if selected is None:
         raise PlanError("No plan satisfies the category, artist, and genre rules in this pool.")
+
+    if allow_bonus:
+        _add_surplus(selected, dict(zip(categories, ranked_groups, strict=True)))
 
     by_genre: dict[str, list[str]] = {}
     for track_id, genre in reversed(selected):

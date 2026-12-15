@@ -1,5 +1,6 @@
 import re
 from copy import deepcopy
+from dataclasses import replace
 from datetime import date
 from unittest.mock import Mock, call
 
@@ -345,3 +346,46 @@ def test_recovery_with_no_intent_never_opens_transport(tmp_path):
     assert (result.status, result.stage) == ("BLOCKED", "intent")
     client.assert_not_called()
     assert not path.exists()
+
+
+@pytest.mark.parametrize("size", [91, 100])
+def test_publication_and_recovery_check_exact_length_and_order_past_90(tmp_path, plan_inputs, size):
+    base, pool, cooldowns = plan_inputs
+    extras = [item for item in pool if item.identity.spotify_track_id not in base]
+    extras = [
+        replace(item, genre=("jazz", "folk")[index % 2])
+        for index, item in enumerate(extras[: size - len(base)])
+    ]
+    pool = (*[item for item in pool if item.identity.spotify_track_id in base], *extras)
+    plan = (*base, *(item.identity.spotify_track_id for item in extras))
+    spotify = SpotifyFixture()
+    journal = PublicationJournal(tmp_path / "publication.sqlite3")
+    first = publish_and_verify(
+        plan, pool, cooldowns, NAME, spotify.client, journal=journal, run_key=RUN_KEY
+    )
+    assert (first.status, first.verified_tracks) == ("VERIFIED", size)
+    assert spotify.uris == [f"spotify:track:{track_id}" for track_id in plan]
+    assert journal.load(RUN_KEY).ordered_ids == plan
+
+    spotify.client.reset_mock()
+    assert recover_publication(spotify.client, journal, RUN_KEY) == first
+    spotify.uris[-1], spotify.uris[-2] = spotify.uris[-2], spotify.uris[-1]
+    reordered = recover_publication(spotify.client, journal, RUN_KEY)
+    assert (reordered.status, reordered.stage) == ("UNVERIFIED", "order")
+    spotify.uris.pop()
+    truncated = recover_publication(spotify.client, journal, RUN_KEY)
+    assert (truncated.status, truncated.stage) == ("UNVERIFIED", "items")
+    assert all(entry.args[0] == "GET" for entry in spotify.client.call_args_list)
+
+
+@pytest.mark.parametrize(("size", "duplicate"), [(89, False), (101, False), (91, True)])
+def test_recovery_rejects_invalid_saved_size_or_repeated_id(tmp_path, size, duplicate):
+    plan = [f"T{index:021}" for index in range(size)]
+    if duplicate:
+        plan[-1] = plan[0]
+    journal = PublicationJournal(tmp_path / "publication.sqlite3")
+    journal.claim(RUN_KEY, NAME, "owner", "account", tuple(plan))
+    client = Mock()
+    result = recover_publication(client, journal, RUN_KEY)
+    assert (result.status, result.stage) == ("BLOCKED", "intent")
+    client.assert_not_called()

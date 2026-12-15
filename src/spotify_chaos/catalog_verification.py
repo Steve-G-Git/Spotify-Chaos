@@ -19,8 +19,11 @@ from .decision_models import ArtistIdentity, ChaosAppearance, TrackIdentity
 from .errors import ChaosError
 from .familiarity import IdentityScore
 
+# Skip inconclusive responses briefly so subsequent batches get new tracks.
+_UNVERIFIED = {"IDENTITY_UNVERIFIED", "CREDITS_UNVERIFIED", "RESPONSE_UNVERIFIED"}
 # Keep playable tracks across consecutive daily runs and recheck other answers sooner.
 _CACHE_TTL_BY_STATUS = {
+    **dict.fromkeys(_UNVERIFIED, 15 * 60),
     "PLAYABLE": 48 * 60 * 60,
     "AVAILABILITY_UNKNOWN": 24 * 60 * 60,
     "UNAVAILABLE": 24 * 60 * 60,
@@ -73,9 +76,9 @@ class CatalogCache:
             fresh = age < ttl
             if status == "PLAYABLE" and self.fresh_through is not None:
                 fresh = fresh and self.fresh_through - checked_at < ttl
-            if status == "NOT_FOUND" and item is None:
-                return TrackLookup(status), fresh
-            if status == "NOT_FOUND" or not isinstance(item, dict):
+            if status == "NOT_FOUND" or status in _UNVERIFIED:
+                return (TrackLookup(status), fresh) if item is None else (None, False)
+            if not isinstance(item, dict):
                 return None, False
             track = CatalogClient._track({**item, "type": "track"})
             if track is None or track.id != track_id:

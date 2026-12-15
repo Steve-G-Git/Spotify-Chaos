@@ -113,6 +113,35 @@ def test_validated_plan_publishes_publicly_for_the_denver_date(instant):
     assert run_command.call_args_list == [call(DRY), call(PUBLISH)]
 
 
+@pytest.mark.parametrize("size", [91, 97, 100])
+def test_scheduled_run_verifies_the_full_variable_playlist(size):
+    counts = TARGETS | {"favorites": size - 70}
+    run_command = Mock(
+        side_effect=[
+            (0, dry_report(track_count=size, category_counts=counts)),
+            (0, publication_report(verified_tracks=size)),
+        ]
+    )
+    code, result = schedule(run_command)
+    assert code == 0 and result["status"] == "VERIFIED"
+    assert result["track_count"] == result["verified_tracks"] == size
+    assert result["category_counts"] == counts
+    assert run_command.call_args_list == [call(DRY), call(PUBLISH)]
+
+
+@pytest.mark.parametrize("verified", [90, 98.0, 99, 101])
+def test_different_count_from_dry_run_is_never_verified(verified):
+    run_command = Mock(
+        side_effect=[
+            (0, dry_report(track_count=98)),
+            (0, publication_report(verified_tracks=verified)),
+        ]
+    )
+    code, result = schedule(run_command)
+    assert code == 2 and result["status"] == "BLOCKED"
+    assert run_command.call_args_list == [call(DRY), call(PUBLISH)]
+
+
 def test_cache_miss_refreshes_and_rechecks_before_publishing():
     missing = {"favorites": {"CACHE_MISS": 20}, "wildcards": {"CACHE_MISS": 8}}
     run_command = Mock(
@@ -386,27 +415,36 @@ def test_reserve_warming_options_are_validated_before_commands(options, error):
     run_command.assert_not_called()
 
 
-@pytest.mark.parametrize("favorites_misses", [0, 1])
-def test_refresh_stops_when_cache_misses_cannot_cover_a_deficit(favorites_misses):
-    run_command = Mock(
-        return_value=(
-            2,
-            dry_report(
-                "BLOCKED",
-                eligible_counts=TARGETS | {"favorites": 18, "rediscoveries": 24},
-                category_status_counts={
-                    "favorites": {"CACHE_MISS": favorites_misses, "UNKNOWN_GENRE": 40},
-                    "rediscoveries": {"CACHE_MISS": 40},
-                },
-            ),
+def test_refresh_advances_through_new_candidates_even_when_first_window_is_too_small():
+    def shortage(count, misses):
+        return 2, dry_report(
+            "BLOCKED",
+            eligible_counts=TARGETS | {"rediscoveries": count},
+            category_status_counts={
+                "favorites": {"CACHE_MISS": 40},
+                "rediscoveries": {"CACHE_MISS": misses},
+            },
         )
+
+    run_command = Mock(
+        side_effect=[
+            shortage(14, 5),
+            (0, inventory_report(5)),
+            shortage(19, 10),
+            (0, inventory_report(7)),
+            (0, dry_report(track_count=90)),
+        ]
     )
-
-    code, result = schedule(run_command)
-
-    assert code == 2 and result["stage"] == "dry_run"
-    assert result["catalog_http_attempts"] == 0
-    run_command.assert_called_once_with(DRY)
+    code, result = schedule(run_command, preview=True)
+    assert code == 0 and result["refresh_batches"] == 2
+    assert result["catalog_http_attempts"] == 12
+    assert run_command.call_args_list == [
+        call(DRY),
+        call([*REFRESH[:-1], "5", "--refresh-category", "rediscoveries"]),
+        call(DRY),
+        call([*REFRESH[:-1], "10", "--refresh-category", "rediscoveries"]),
+        call(DRY),
+    ]
 
 
 def test_equal_slack_allows_compact_refresh_for_artist_and_genre_conflicts():
@@ -517,22 +555,30 @@ def test_refresh_targets_shared_artist_shortage_only(history_misses):
     code, result = schedule(run_command, preview=True)
 
     assert code == 2 and result["primary_artist_shortfalls"] == shortfalls
-    expected = [call(DRY)]
-    if history_misses == 4:
-        expected += [
-            call(
-                [
-                    *REFRESH[:-1],
-                    "8",
-                    "--refresh-category",
-                    "favorites",
-                    "--refresh-category",
-                    "rediscoveries",
-                ]
-            ),
-            call(DRY),
-        ]
-    assert run_command.call_args_list == expected
+    refresh_args = [*REFRESH[:-1], str(history_misses * 2)]
+    for category in ("favorites", "rediscoveries"):
+        refresh_args.extend(["--refresh-category", category])
+    assert run_command.call_args_list == [call(DRY), call(refresh_args), call(DRY)]
+
+
+def test_shortage_with_no_remaining_candidates_does_not_check_unrelated_categories():
+    primary = {"favorites": 28, "rediscoveries": 14, "adjacent_discoveries": 26, "wildcards": 12}
+    blocked = dry_report(
+        "BLOCKED",
+        eligible_counts=primary,
+        eligible_primary_artist_counts=primary,
+        distinct_primary_artist_count=78,
+        category_status_counts={
+            "favorites": {"CACHE_MISS": 12},
+            "wildcards": {"CACHE_MISS": 8},
+        },
+    )
+    run_command = Mock(return_value=(2, blocked))
+    code, result = schedule(run_command, preview=True)
+    assert code == 2 and result["minimum_artist_shortfall"] == 12
+    assert result["distinct_primary_artist_count"] == 78
+    assert result["catalog_http_attempts"] == 0
+    run_command.assert_called_once_with(DRY)
 
 
 def test_refresh_broadens_after_primary_artist_counts_stall_in_tight_categories():
@@ -593,6 +639,7 @@ def test_refresh_broadens_after_primary_artist_counts_stall_in_tight_categories(
     "reason",
     [
         "The eligible pool falls short of at least one category target.",
+        "The eligible pool falls short of the 90-track minimum.",
         "Selection search budget exhausted before finding a valid plan.",
         "No plan satisfies the category, artist, and genre rules in this pool.",
     ],
@@ -685,6 +732,8 @@ def test_refresh_attempt_count_cannot_exceed_the_adaptive_batch_budget():
     ("code", "report"),
     [
         (0, dry_report(track_count=89)),
+        (0, dry_report(track_count=101)),
+        (0, dry_report(track_count=99.0)),
         (0, dry_report(track_count=90, target_date="2026-07-16")),
         (2, dry_report(track_count=90)),
         (2, dry_report("BLOCKED", category_status_counts={"favorites": {"COOLDOWN_BLOCKED": 5}})),
@@ -893,11 +942,12 @@ def test_blocked_dry_run_exposes_only_safe_inventory_counts():
     run_command.assert_called_once_with(DRY)
 
 
-def test_existing_run_recovers_with_date_only_and_preserves_its_visibility():
+@pytest.mark.parametrize("size", [90, 100])
+def test_existing_run_recovers_with_date_only_and_preserves_its_visibility(size):
     run_command = Mock(
         side_effect=[
             (0, dry_report("ALREADY_JOURNALED")),
-            (0, publication_report(recovery_only=True, profile_public=False)),
+            (0, publication_report(recovery_only=True, profile_public=False, verified_tracks=size)),
         ]
     )
 
@@ -906,6 +956,7 @@ def test_existing_run_recovers_with_date_only_and_preserves_its_visibility():
     assert code == 0 and result["status"] == "VERIFIED"
     assert result["stage"] == "recovery" and result["recovery_only"] is True
     assert result["profile_public"] is False
+    assert result["verified_tracks"] == size
     assert run_command.call_args_list == [call(DRY), call(["playlist-daily-publish", *DATE_ARGS])]
 
 

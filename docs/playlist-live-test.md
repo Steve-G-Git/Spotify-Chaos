@@ -2,10 +2,10 @@
 
 Version 0.11.0 adds a manual Windows-compatible test command. It creates one
 private playlist named **Spotify Chaos 2.0 Live Test** and attempts to save it
-to the account's library. The command validates the 90-track plan from the
+to the account's library. The command validates the complete plan from the
 same history, curation, and fresh catalog cache used for the offline check.
 It verifies Spotify ownership, privacy, an unchanged snapshot during item
-read-back, all 90 track URIs in order, and library membership before it reports
+read-back, all planned track URIs in order, and library membership before it reports
 `VERIFIED`.
 
 ## Authorize the test
@@ -50,9 +50,9 @@ the playlist itself is controlled in the Spotify desktop app through **Make priv
 The Web API cannot verify that access setting.
 
 Version 0.12.0 reports `verified_tracks`, `profile_public`, and `library_saved`
-separately. If the playlist contains the exact intended 90 tracks and is saved,
+separately. If the playlist contains the entire intended track list and is saved,
 a profile flag of true or unknown still yields `UNVERIFIED` at stage `profile`,
-with all 90 tracks counted as verified. After a fresh test creates its empty
+with all planned tracks counted as verified. After a fresh test creates its empty
 playlist, the command independently reads the profile flag before uploading.
 If it cannot confirm `public: false`, it records the playlist ID and stops
 before uploading. The existing journal from earlier releases works as-is.

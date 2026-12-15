@@ -605,3 +605,33 @@ def test_daily_recovers_exact_track_with_different_imported_album_artist(tmp_pat
         assert all(call.args[0] == "GET" for call in spotify.client.call_args_list)
         assert list(store.iter_chaos_appearances()) == appearances
         assert tuple(store.iter_listening_evidence()) == (replace(play, catalog_verified=True),)
+
+
+def test_daily_full_bonus_mix_is_journaled_verified_and_recovered(tmp_path):
+    spotify = SpotifyFixture(playlist_name(TARGET))
+    journal = PublicationJournal(tmp_path / "daily.sqlite3")
+    pool = tuple(
+        replace(
+            item,
+            identity=replace(
+                item.identity,
+                spotify_track_id=f"T{number:021}",
+                artists=(ArtistIdentity(None, f"Bonus artist {number}", f"A{number:021}"),),
+            ),
+        )
+        for number, item in enumerate(demo_pool() * 2)
+    )
+    with HistoryStore(tmp_path / "history.sqlite3", Settings()) as store:
+        store.initialize()
+        result = publish_daily_plan(TARGET, pool, store, journal, spotify.client)
+        assert result.status == "VERIFIED"
+        saved = journal.load(daily_run_key(TARGET))
+        assert len(saved.ordered_ids) == result.verified_tracks == 100
+        assert (
+            tuple(item.track.spotify_track_id for item in store.iter_chaos_appearances())
+            == saved.ordered_ids
+        )
+        assert not list(store.iter_listening_evidence())
+        spotify.client.reset_mock()
+        assert publish_daily_plan(TARGET, (), store, journal, spotify.client) == result
+        assert all(call.args[0] == "GET" for call in spotify.client.call_args_list)

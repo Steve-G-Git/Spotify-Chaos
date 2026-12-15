@@ -41,14 +41,12 @@ def appearance(day=TARGET, item=None, *, status="verified", run=1):
     return ChaosAppearance(run, day, status, track() if item is None else item)
 
 
-def checked(
-    candidate=None, appearances=(), *, target=TARGET, artist_days=7, track_days=30, settings=None
-):
+def checked(candidate=None, appearances=(), *, target=TARGET, settings=None, **windows):
     index = CooldownIndex(
         appearances,
         Settings() if settings is None else settings,
         target_date=target,
-        policy=CooldownPolicy(artist_days=artist_days, track_days=track_days),
+        policy=CooldownPolicy(**windows),
     )
     return index.check(track() if candidate is None else candidate)
 
@@ -99,20 +97,22 @@ def test_exact_track_precheck_only_uses_active_spotify_ids():
     assert not any(index.is_track_blocked(spotify_id("T", number)) for number in (2, 3, 4))
 
 
-@pytest.mark.parametrize("age,blocked", [(29, True), (30, False), (31, False)])
+@pytest.mark.parametrize("age,blocked", [(4, True), (6, True), (7, False), (8, False)])
 def test_exact_track_window_has_inclusive_release_date(age, blocked):
     played = TARGET - timedelta(days=age)
-    result = checked(appearances=[appearance(played)], artist_days=0)
+    result = checked(appearances=[appearance(played)])
     assert result.status == ("BLOCKED" if blocked else "CLEAR")
-    assert ("TRACK_COOLDOWN" in result.blocking_reasons) is blocked
-    assert result.not_before == (played + timedelta(days=30) if blocked else None)
+    assert result.blocking_reasons == (("TRACK_COOLDOWN",) if blocked else ())
+    assert result.not_before == (played + timedelta(days=7) if blocked else None)
 
 
-@pytest.mark.parametrize("age,blocked", [(6, True), (7, False), (8, False)])
+@pytest.mark.parametrize("age,blocked", [(3, True), (4, False), (5, False)])
 def test_artist_window_applies_across_distinct_recordings(age, blocked):
-    result = checked(track(2), [appearance(TARGET - timedelta(days=age))], track_days=0)
+    played = TARGET - timedelta(days=age)
+    result = checked(track(2), [appearance(played)])
     assert result.status == ("BLOCKED" if blocked else "CLEAR")
     assert ("ARTIST_COOLDOWN" in result.blocking_reasons) is blocked
+    assert result.not_before == (played + timedelta(days=4) if blocked else None)
 
 
 def test_artist_probe_respects_exact_ids_names_and_active_window():

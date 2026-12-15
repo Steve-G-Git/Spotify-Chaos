@@ -1,8 +1,8 @@
 # Spotify Chaos 2.0
 
-A Python application being built to create a daily, carefully varied 90-track Spotify playlist at 04:20 America/Denver.
+Spotify Chaos builds a daily mix of **90 to 100 tracks** for 04:20 America/Denver.
 
-**Current milestone (0.40.0).** The [discovery reserve](docs/windows-daily-schedule.md#rank-and-refill-adjacent-discoveries) prioritizes adjacent tracks by genres in the local listening history and connections between styles. The refill helper lets you set a per-batch catalog request limit.
+**Current milestone (0.41.0).** Artists can return after four Denver dates and exact tracks after seven by default. The [reserve refill](docs/windows-daily-schedule.md#rank-and-refill-adjacent-discoveries) checks another batch when a category runs short. Scheduled runs can pick up [new listening exports](docs/history-import.md#scheduled-history-inbox) from a private folder.
 
 The database is now **schema version 2**, adding artist-credit snapshots for Chaos appearances while preserving existing listening history. **Back up an existing database locally before running `history-init` to migrate it.** The new `history-backup` command creates a consistent SQLite backup without overwriting a destination or changing the source. Dependencies are unchanged. Profiles and assessments remain read-only and use no OAuth or Spotify requests.
 
@@ -83,7 +83,7 @@ After backing up and migrating an existing database, run:
 
 The default assessment includes listening through today in Denver and checks cooldowns for the following date. It reports bounded 0 through 100 evidence scores and five evidence buckets. Scores describe recorded plays, distinct listening dates, and recency; they are not probabilities or measures of liking.
 
-Cooldowns use persisted Chaos appearances, including planned and uncertain outcomes. Ordinary listening does not reset them. Artist and track windows default to 7 and 30 Denver date boundaries. Same-day and yesterday exact-track bans and the absolute artist exclusion remain active even when configurable windows are zero.
+Cooldowns use persisted Chaos appearances, including planned and uncertain outcomes. Ordinary listening does not reset them. Artist and track windows default to 4 and 7 Denver date boundaries. Same-day and yesterday exact-track bans and the absolute artist exclusion remain active even when configurable windows are zero.
 
 Imported tracks currently have provisional primary artist credits only, so their assessment can report `UNKNOWN` even when no known history block exists. `known_history_clear_tracks` is a separate diagnostic count. A `CLEAR` cooldown result does not establish catalog availability or final selection eligibility. Read [Decision rules](docs/decision-rules.md) for formulas, configuration, credit uncertainty, and backup/migration details.
 
@@ -114,8 +114,8 @@ min_qualifying_days = 2
 min_recent_plays = 1
 
 [cooldowns]
-artist_days = 7
-track_days = 30
+artist_days = 4
+track_days = 7
 ```
 
 Use a custom file explicitly:
@@ -126,7 +126,7 @@ python -m spotify_chaos --env-file .env --config config.toml check
 
 The configuration file is not loaded automatically. Pass `--config config.toml` before `history-profile` or `history-assess` to use its rule settings. Rule sections reject unknown keys, booleans, strings, and values outside their allowed integer ranges.
 
-Blue October is always excluded, even if omitted from this file. Additional excluded names and Spotify artist IDs can be configured. Both history parsing and storage enforce exclusions. Future discovery, selection, and final verification must check complete catalog artist credits because exports can omit collaborators. A Chaos appearance alone does not establish genuine listening familiarity.
+Blue October is always excluded, even if omitted from this file. Additional excluded names and Spotify artist IDs can be configured. Both history parsing and storage enforce exclusions. The planner checks all verified artist credits, including collaborators omitted from exports. A Chaos appearance alone does not establish genuine listening familiarity.
 
 ## Project layout
 
@@ -135,16 +135,16 @@ Blue October is always excluded, even if omitted from this file. Additional excl
 - `docs/`: setup, API evidence, security, architecture, and staged delivery plan.
 - `data/`: local tokens and the private history database; ignored by Git.
 
-## Design targets
+## Daily mix rules
 
-The later generator will aim for 36 current favorites, 18 rediscoveries, 27 adjacent discoveries, and 9 wildcards. It will enforce exclusions, prevent duplicate tracks, prefer one primary artist per playlist, apply artist and track cooldowns, and validate genre order before upload. These are planned requirements, not completed capabilities.
+The first 90 seats require 20 favorites, 26 rediscoveries, 35 adjacent discoveries and 9 wildcards. The planner protects additional full mixes before adding up to 10 bonus tracks from the surplus. Spotify accepts at most 100 tracks in the single upload used here. All tracks need a known genre, verified credits and playability. A credited artist can appear only once and neighboring songs need different genres.
 
-A successful API write will never be enough for a `SUCCESS` report. The future verifier must fetch the finished playlist and check its count, order, ownership, saved state, exclusions, artist diversity, and genre constraints. See [architecture](docs/architecture.md) and the [roadmap](docs/roadmap.md).
+A new publication counts as verified only when Spotify returns the full intended sequence, expected visibility, ownership and library membership. The daily journal protects against duplicate uploads. See [daily scheduling](docs/windows-daily-schedule.md).
 
 ## Next steps
 
 1. Apply the public source update and run the offline tests using [Windows setup](docs/windows-setup.md).
 2. Back up and migrate existing history, then use [Decision rules](docs/decision-rules.md) to inspect evidence and cooldown uncertainty. For a new database, first follow [History imports](docs/history-import.md).
-3. Verify complete catalog identities and credits, then build candidates, selection, and sequencing before any playlist publication work.
+3. Run a [reserve audit](docs/windows-daily-schedule.md#audit-the-candidate-bank) and fill any gaps before scheduling a mix.
 
 Troubleshooting is included in the setup guide. Read [security](docs/security.md) before placing credentials or listening history on another machine.

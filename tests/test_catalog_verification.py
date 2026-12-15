@@ -9,7 +9,7 @@ import pytest
 from test_catalog import client, response, track
 from test_history_import import extended, write_history
 
-from spotify_chaos.catalog import CatalogBudgetExhausted, SpotifyAPIError
+from spotify_chaos.catalog import CatalogBudgetExhausted, SpotifyAPIError, TrackLookup
 from spotify_chaos.catalog_verification import CatalogCache, CatalogProjection
 from spotify_chaos.cli import main
 from spotify_chaos.config import Settings
@@ -327,3 +327,17 @@ def test_cli_ranked_window_uses_cache_and_keeps_history_read_only(tmp_path, monk
     assert remaining["cooldown_status_counts"] == {"UNKNOWN": 2}
     assert remaining["catalog_http_attempts"] == transport.get.call_count == 1
     assert original == (database.read_bytes(), database.stat().st_mtime_ns)
+
+
+@pytest.mark.parametrize(
+    "status", ["RESPONSE_UNVERIFIED", "CREDITS_UNVERIFIED", "IDENTITY_UNVERIFIED"]
+)
+def test_inconclusive_lookups_yield_to_new_candidates_and_can_be_retried(tmp_path, status):
+    clock = Mock(return_value=100_000)
+    cache = CatalogCache(Settings(data_dir=tmp_path), 1, clock=clock)
+    key = "X" * 22
+    cache.write(key, TrackLookup(status))
+    assert cache.read(key) == TrackLookup(status)
+    clock.return_value += 15 * 60
+    assert cache.read(key) is None
+    assert CatalogProjection(cache).read(key) is None

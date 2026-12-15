@@ -8,7 +8,7 @@ from .catalog import SPOTIFY_ID
 from .cooldowns import CooldownIndex
 from .decision_models import TrackIdentity
 from .errors import ChaosError
-from .playlist_plan import PLAYLIST_SIZE, Candidate, validate_plan
+from .playlist_plan import MAX_PLAYLIST_SIZE, PLAYLIST_SIZE, Candidate, validate_plan
 from .publication_journal import Intent, JournalError, PublicationJournal, StoredPlan
 
 
@@ -244,9 +244,10 @@ def recover_publication(
 
 
 def _valid_saved_ids(saved: StoredPlan) -> bool:
+    size = len(saved.ordered_ids)
     return (
-        len(saved.ordered_ids) == PLAYLIST_SIZE
-        and len(set(saved.ordered_ids)) == PLAYLIST_SIZE
+        PLAYLIST_SIZE <= size <= MAX_PLAYLIST_SIZE
+        and len(set(saved.ordered_ids)) == size
         and all(SPOTIFY_ID.fullmatch(track_id) for track_id in saved.ordered_ids)
     )
 
@@ -384,21 +385,24 @@ def _verify(
         return Publication("UNVERIFIED", "metadata", playlist_id)
     snapshot, profile_public = metadata
 
+    expected_total = len(expected_uris)
     observed_uris = []
-    for offset in range(0, PLAYLIST_SIZE, 50):
+    for offset in range(0, expected_total, 50):
         response = send("GET", f"{path}/items", params={"limit": 50, "offset": offset})
         page = _object(response.body)
         items = page.get("items")
-        more = offset + 50 < PLAYLIST_SIZE
+        more = offset + 50 < expected_total
         if (
             response.status != 200
-            or page.get("total") != PLAYLIST_SIZE
+            or type(page.get("total")) is not int
+            or page["total"] != expected_total
+            or type(page.get("offset")) is not int
             or page.get("offset") != offset
             or "next" not in page
             or (more and not isinstance(page["next"], str))
             or (not more and page["next"] is not None)
             or not isinstance(items, list)
-            or len(items) != min(50, PLAYLIST_SIZE - offset)
+            or len(items) != min(50, expected_total - offset)
         ):
             return Publication("UNVERIFIED", "items", playlist_id, profile_public=profile_public)
         for row in items:

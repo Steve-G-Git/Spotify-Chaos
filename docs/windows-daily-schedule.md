@@ -1,6 +1,6 @@
 # Schedule a daily mix on Windows
 
-Spotify Chaos 0.21.0 uses Windows Task Scheduler to attempt one public mix
+Spotify Chaos uses Windows Task Scheduler to attempt one public mix
 per Denver date, beginning at 04:20 America/Denver. It uses the Python virtual
 environment, listening history, curation, and Spotify authorization already
 on your PC. Run the commands below from your Spotify Chaos project folder.
@@ -13,7 +13,7 @@ $tomorrow = & .\.venv\Scripts\python.exe -c 'from datetime import timedelta; fro
 ```
 
 The preview warms the local catalog cache in bounded batches and validates
-all 90 tracks. It leaves Spotify playlists alone. If it reports `BLOCKED`,
+all 90 to 100 tracks. It leaves Spotify playlists alone. If it reports `BLOCKED`,
 the eligible counts and category outcomes show which slots need more tracks
 or genre labels. Its `--request-budget 0` option only reads the existing cache.
 
@@ -43,7 +43,7 @@ Get-ScheduledTaskInfo -TaskName 'Spotify Chaos Daily' |
 trigger. The runner evaluates the Denver time itself. Each actual invocation
 appends a summary to `data/scheduled-runs/YYYY-MM-DD.jsonl`, under the
 configured data directory. `VERIFIED` with `profile_public: true` and
-`verified_tracks: 90` confirms the result. A journaled run is checked via
+`verified_tracks` matching the planned count confirms the result. A journaled run is checked via
 the existing recovery path. Explicit upload resumption stays manual.
 
 Starting with Spotify Chaos 0.21.1, `started_at` and `finished_at` record
@@ -62,7 +62,7 @@ publish a fixed development quota reset time in its quota documentation.
 Starting with 0.23.0, scheduled runs prioritize likely cooldown-clear
 favorites and rediscoveries before limiting the history candidates. The
 ranking uses imported artist identities as a hint. Eligibility and the
-final 90-track check still use verified Spotify credits.
+final playlist check still use verified Spotify credits.
 
 Starting with 0.24.0, exact discovery IDs on cooldown are skipped before
 scanning a fixed-size candidate window. Curation can hold up to 4,096 seeds
@@ -116,7 +116,7 @@ only the current cache. Any positive budget stops on quota errors.
 
 Starting with 0.29.0, the selector can switch from the ranked search to a
 search that fills the most constrained categories first. Both searches
-share the same candidate-check budget. Full artist credits, exact category
+share the same candidate-check budget. Full artist credits, minimum category
 counts, and genre sequencing still apply. If the selector exhausts the
 shared budget, the scheduled run logs the stop reason and ends catalog
 refresh for that run.
@@ -144,11 +144,29 @@ The morning run still checks the full plan before publication. A blocked
 run that reaches a local request or batch limit also reports
 `refresh_stop_reason` in the scheduled-run report.
 
+## Rotation and reserve capacity in 0.41.0
+
+After a December 1 mix, a credited artist can return on December 5.
+The exact recording can return on December 8 if all its artists are clear.
+A later appearance of the same artist can move that date. Existing
+`--config` cooldown overrides still take precedence. Check the effective
+values with `python -m spotify_chaos check` using the same config.
+
+The 90-track base requires at least 360 distinct primary artists over four
+consecutive mixes and 630 distinct recordings over seven. Shared credits,
+genre conflicts, extra tracks and category minimums can increase these needs.
+An offline audit never observes new listens. It can temporarily run short
+while it simulates the first several days of cooldowns against the same bank.
+Actual listening enters via [history imports](history-import.md#scheduled-history-inbox).
+New qualifying plays can move a rediscovery to favorites. An exact ID seen
+in history leaves discovery eligibility even if it has too few qualifying
+plays to be familiar. Keep adding new discovery seeds to replace those IDs.
+
 ## Audit the candidate bank
 
 Starting with 0.33.0, the reserve audit tests the local candidate bank
-over seven Denver dates by default. Use `--days 30` to check a full track
-cooldown. Every simulated mix carries its selected tracks and artist
+over seven Denver dates by default. This spans the default track cooldown.
+Use `--days 30` for a longer projection. Every simulated mix carries its selected tracks and artist
 credits into the next day's cooldown calculation. The audit uses the
 previously playable entries in the local cache and makes zero Spotify
 requests.
@@ -156,6 +174,12 @@ requests.
 ```powershell
 .\.venv\Scripts\python.exe -m spotify_chaos playlist-reserve-audit --curation .\private\playlist-curation.public-index.toml --days 7
 ```
+
+Each day reports `distinct_primary_artist_count` across all categories and
+`minimum_artist_shortfall`, the remaining gap to 90 unique primary artists.
+The latter is a lower bound. For example, 28, 14, 26 and 12 disjoint artists
+give 80 overall, but the mix still needs 12 more rediscovery artists and 9
+more adjacent artists. Check `primary_artist_shortfalls` for category gaps.
 
 `projected_days` reports how many mixes the audit could construct.
 `first_blocked_date` and that day's category counts show where to expand
@@ -176,19 +200,26 @@ other styles in the shortlist. The ranking runs locally, and it draws
 candidates from the existing curation lists. The publisher verifies
 availability and artist credits before an actual mix can use a candidate.
 
-Use the refill helper to verify a bounded batch for the first artist
-shortage in the next week. It rebuilds the audit afterward and shows the
-remaining gap. The request limit applies to one manual invocation, and
-each attempted request, including a retry, counts toward it.
+The refill helper checks up to 10 untried candidates at a time in the
+categories that lack distinct artists. It recomputes the week after each
+batch and moves to the next shortage. Each run defaults to **40 catalog
+attempts total**, including retries. It can refresh the catalog cache and
+OAuth token. It never creates playlists. Use the same curation file and
+optional `--config` as the morning task.
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\Refill-DiscoveryReserve.py --request-budget 40
+.\.venv\Scripts\python.exe .\scripts\Refill-DiscoveryReserve.py --curation .\private\playlist-curation.public-index.toml --batch-size 10 --request-budget 40
 ```
 
-On a one-off refill, `--request-budget 80` allows up to 80 catalog attempts
-under Spotify's quota. Use the audit counts to measure how many distinct
-eligible artists the batch adds. Available tracks can repeat credits or
-fall on cooldown, so the number of usable artists varies from batch to batch.
+`WEEK_PROJECTED` means all seven dates have a plan or matching verified
+history. `REQUEST_BUDGET_REACHED` leaves the new results in the cache.
+`NO_UNCHECKED_CANDIDATES` means more retries on that pool would waste
+requests. Check `unlabeled_primary_artist_counts`, add missing genre labels,
+import listening history or expand the relevant discovery list.
+`NO_TARGETED_ARTIST_SHORTFALL` means the stop has another cause.
+An authorization or Spotify error stops the loop. Respect quota stops.
+The scheduled runner also rechecks each refresh batch and continues through
+new candidates even when the current shortlist alone cannot cover the gap.
 
 ## Warm the reserve each evening
 

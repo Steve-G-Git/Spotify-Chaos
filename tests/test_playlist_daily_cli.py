@@ -335,17 +335,17 @@ def test_seven_day_forecast_keeps_all_earlier_appearances_and_stops_at_the_first
         for index, candidate in enumerate(template)
     )
 
+    sizes = []
+
     def prepare_day(options, settings, auth, *, simulated_appearances, check_existing_history):
         assert options.request_budget == 0
         assert check_existing_history is True
         assert options.as_of == options.target_date - timedelta(days=1)
         prior_days = (options.target_date - target).days
         assert Counter(item.playlist_date for item in simulated_appearances) == {
-            target + timedelta(days=offset): 90 for offset in range(prior_days)
+            target + timedelta(days=offset): sizes[offset] for offset in range(prior_days)
         }
-        assert (
-            len({item.track.spotify_track_id for item in simulated_appearances}) == 90 * prior_days
-        )
+        assert len({item.track.spotify_track_id for item in simulated_appearances}) == sum(sizes)
         assert all(item.track.credits_verified for item in simulated_appearances)
         cooldowns = CooldownIndex(
             simulated_appearances,
@@ -353,6 +353,8 @@ def test_seven_day_forecast_keeps_all_earlier_appearances_and_stops_at_the_first
             target_date=options.target_date,
             policy=settings.cooldowns,
         )
+        if prior_days < available_days:
+            sizes.append(len(select_plan(pool, cooldowns)))
         counts = Counter(
             candidate.category
             for candidate in pool
@@ -390,28 +392,36 @@ def test_seven_day_forecast_keeps_all_earlier_appearances_and_stops_at_the_first
     assert report["playlist_created"] is False
     assert len(report["days"]) == prepare.call_count == available_days + expected_blocked
     assert [day["simulated_appearances"] for day in report["days"]] == [
-        offset * 90 for offset in range(prepare.call_count)
+        sum(sizes[:offset]) for offset in range(prepare.call_count)
     ]
     assert [date.fromisoformat(day["target_date"]) for day in report["days"]] == [
         target + timedelta(days=offset) for offset in range(prepare.call_count)
     ]
-    assert all(day["category_counts"] == COUNTS for day in report["days"][:available_days])
+    assert sizes[0] == 100 and sizes[-1] == 90
+    for day, size in zip(report["days"][:available_days], sizes, strict=True):
+        assert day["track_count"] == size == sum(day["category_counts"].values())
+        assert all(day["category_counts"][key] >= target for key, target in COUNTS.items())
     if expected_blocked:
         assert report["days"][-1]["status"] == "BLOCKED"
-        assert report["days"][-1]["eligible_counts"] == dict.fromkeys(COUNTS, 6)
+        assert sum(report["days"][-1]["eligible_counts"].values()) == len(pool) - sum(sizes)
     assert all(candidate.identity.spotify_track_id not in output for candidate in pool)
     assert not journal.path.exists()
 
 
-@pytest.mark.parametrize("recorded", [True, False])
+@pytest.mark.parametrize("recorded, extra", [(True, 0), (True, 8), (False, 8)])
 def test_forecast_continues_from_a_journaled_start_only_with_verified_local_history(
-    dry_run, capsys, recorded
+    dry_run, capsys, recorded, extra
 ):
     pool, prepare, journal = dry_run
     settings = cli.load_settings.return_value
     target = date(2026, 11, 19)
     cooldowns = CooldownIndex((), settings, target_date=target, policy=settings.cooldowns)
     plan = select_plan(pool, cooldowns)
+    plan += tuple(
+        item.identity.spotify_track_id
+        for item in pool
+        if item.identity.spotify_track_id not in plan
+    )[:extra]
     identities = {candidate.identity.spotify_track_id: candidate.identity for candidate in pool}
     intent, claimed = journal.claim(
         f"daily:{target.isoformat()}", "Fixture", "owner", "account", plan
@@ -435,7 +445,7 @@ def test_forecast_continues_from_a_journaled_start_only_with_verified_local_hist
         with HistoryStore(database, settings, read_only=True) as store:
             store.initialize(allow_migration=False)
             appearances = tuple(store.iter_chaos_appearances())
-        assert len(appearances) == 90
+        assert len(appearances) == 90 + extra
         cooldowns = CooldownIndex(
             appearances, settings, target_date=options.target_date, policy=settings.cooldowns
         )
@@ -462,7 +472,7 @@ def test_forecast_continues_from_a_journaled_start_only_with_verified_local_hist
     assert report["first_blocked_date"] == (target + timedelta(days=int(recorded))).isoformat()
     assert prepare.call_count == int(recorded)
     if recorded:
-        assert report["days"][0]["recorded_appearances"] == 90
+        assert report["days"][0]["recorded_appearances"] == 90 + extra
         assert report["days"][1]["status"] == "BLOCKED"
     else:
         assert (

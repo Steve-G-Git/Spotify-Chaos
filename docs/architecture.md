@@ -64,8 +64,8 @@ The engine reports `BLOCKED` for a known block, `UNKNOWN` for unresolved track i
 | Discovery | Combine verified catalog results, listening evidence, and a curated artist/genre library into a pool substantially larger than 90 |
 | Familiarity | Implemented: independent artist/track evidence scores and buckets. Later: reliable preference interpretation and final playlist categories |
 | Cooldowns | Implemented: conservative indexed checks against persisted appearances, hard bans, full-credit uncertainty, and explainable outcomes |
-| Selection | Produce exactly 90 eligible tracks with category targets, exclusions, cooldowns, scoring, and recorded exceptions |
-| Sequencing | Interleave genre and familiarity labels; reject any run of three tracks in one broad genre |
+| Selection | Produce 90 to 100 eligible tracks with category minimums, exclusions, cooldowns, scoring, and recorded exceptions |
+| Sequencing | Separate neighboring tracks with the same genre label |
 | Publisher | Reconcile remote state, create or reuse one editable playlist, and upload the persisted intended order |
 | Verifier | Fetch Spotify independently and compare the complete actual playlist against the persisted plan |
 | Reporting | Produce readable and structured reports with explicit success, partial, blocked, unverified, or failed outcomes |

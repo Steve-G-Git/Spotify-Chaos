@@ -23,5 +23,5 @@ min_recent_plays = 1
 [cooldowns]
 # Eligible at this many Denver date boundaries after a Chaos appearance.
 # Zero disables that window, while same-day/yesterday exact-track bans remain.
-artist_days = 7
-track_days = 30
+artist_days = 4
+track_days = 7

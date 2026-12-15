@@ -1,5 +1,16 @@
 # Validation record
 
+## Rotation and reserve growth in version 0.41.0
+
+On Linux with Python 3.12 the offline suite passed 777 tests. Ruff lint
+and formatting passed. A synthetic reserve with 28, 14, 26 and 12 eligible
+artists cleared its first blocked date after 21 successful catalog checks
+in three batches. The next date still required more songs. Separate tests
+cover shared request limits, quota stops, duplicate export handling and
+rollback, exact verification of 91 to 100 tracks, and returning to the
+first set of recordings after seven full daily mixes. These fixtures use
+mock responses. Real capacity depends on local catalog and listening data.
+
 ## Genre-aware discovery in version 0.34.0
 
 The Linux suite passed 741 tests on Python 3.12 and 3.13. Ruff lint and

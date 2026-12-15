@@ -1,7 +1,16 @@
 # Prepare a real candidate pool
 
-The pool targets 20 favorites, 26 rediscoveries, 35 adjacent discoveries,
-and 9 wildcards. Favorites use recent familiar listening evidence.
+The base mix requires 20 favorites, 26 rediscoveries, 35 adjacent discoveries
+and 9 wildcards. The planner first finds these 90 tracks. It attempts
+to set aside additional complete mixes from the eligible pool using
+disjoint artist credits. If it cannot protect at least one more full mix,
+or its bonus search exceeds its budget, it keeps the base 90. Otherwise
+it can add up to 10 surplus tracks, favoring categories with the fewest
+extras relative to their base counts. Every bonus must pass the usual
+artist, genre and catalog checks. The order is rebuilt for the final size.
+This protects current alternatives without reserving future dates.
+
+Favorites use recent familiar listening evidence.
 Rediscoveries use older familiar evidence with zero recent qualifying plays.
 Discovery candidates are explicitly curated. Add tracks close to your tastes
 under adjacent discoveries and departures under wildcards. Exact IDs already
@@ -79,7 +88,7 @@ Once curation is saved, run inventory again with a positive
 Reuse the same cutoff, target date, depths, ranking options, and seed order
 across batches. Use `--verify-offset` to skip earlier cache misses for a batch
 if unverified responses repeatedly spend the budget. Playable cache entries
-expire after 48 hours. Other results expire after 24 hours. The history
+expire after 48 hours. Unavailable, missing or availability-unknown entries expire after 24 hours. Inconclusive identity, credit or response checks are skipped for 15 minutes so the next batch can reach other songs. The history
 database is opened read-only.
 
 For a targeted inventory, pass `--refresh-category adjacent_discoveries`
@@ -122,6 +131,6 @@ Set-Location -LiteralPath "$env:USERPROFILE\Music\SpotifyChaos\spotify-chaos"
 
 `--select` requires a zero request budget and uses only fresh cache entries
 associated with the saved authorization. A successful result reports
-`VALIDATED`, the exact category counts, and zero catalog HTTP attempts.
+`VALIDATED`, the actual category counts, and zero catalog HTTP attempts.
 If the pool cannot satisfy the requirements, the report includes the
 category counts and a stop reason. No playlist is created.

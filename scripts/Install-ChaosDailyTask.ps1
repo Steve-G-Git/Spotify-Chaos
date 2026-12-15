@@ -31,8 +31,8 @@ $curationPath = (Resolve-Path -LiteralPath $curationPath).ProviderPath
 Push-Location -LiteralPath $projectPath
 try {
     $versionOutput = @(& $pythonPath -m spotify_chaos --version)
-    if ($LASTEXITCODE -ne 0 -or $versionOutput.Count -ne 1 -or $versionOutput[0] -ne '0.40.0') {
-        throw 'Install Spotify Chaos 0.40.0 in the project virtual environment before registering the task.'
+    if ($LASTEXITCODE -ne 0 -or $versionOutput.Count -ne 1 -or $versionOutput[0] -ne '0.41.0') {
+        throw 'Install Spotify Chaos 0.41.0 in the project virtual environment before registering the task.'
     }
 } finally {
     Pop-Location

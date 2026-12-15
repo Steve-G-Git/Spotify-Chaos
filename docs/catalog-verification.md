@@ -22,8 +22,8 @@ endpoint.
 
 The disposable cache lives under `data/catalog-cache-v1/` and stores Spotify
 track IDs, track names, artist IDs and names, lookup outcomes, and timestamps.
-Keep this folder private. Playable results can be reused for 48 hours. Other
-results expire after 24 hours. Cache reuse requires the same authorization,
+Keep this folder private. Playable results can be reused for 48 hours. Unavailable, missing and unknown-availability results expire after 24 hours.
+Inconclusive response, identity and credit checks expire after 15 minutes. Cache reuse requires the same authorization,
 app, token location, and market. Reauthorizing or changing the configured
 market uses a different cache directory. Remove the
 cache folder locally to force a fresh check. The history database is opened

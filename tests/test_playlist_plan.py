@@ -1,7 +1,7 @@
 import json
 from collections import Counter
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -308,3 +308,77 @@ def test_cli_dry_run_never_initializes_auth_or_history(monkeypatch, tmp_path, ca
     assert report["spotify_access"] == "NOT_CONTACTED"
     assert report["playlist_created"] is False
     assert not list(tmp_path.iterdir())
+
+
+def _multiple_mixes(days, extras=0):
+    source = demo_pool()
+    base = [
+        item
+        for name, target in EXPECTED.items()
+        for item in [item for item in source if item.category == name][:target]
+    ]
+    return tuple(
+        replace(
+            item,
+            identity=replace(
+                item.identity,
+                spotify_track_id=f"T{index:021}",
+                artists=(ArtistIdentity(None, f"Artist {index}", f"A{index:021}"),),
+            ),
+        )
+        for index, item in enumerate(base * days + base[:extras])
+    )
+
+
+@pytest.mark.parametrize(
+    "days,extras,total", [(1, 15, 90), (2, 0, 90), (2, 1, 91), (2, 7, 97), (2, 17, 100), (3, 0, 90)]
+)
+def test_bonus_tracks_protect_other_complete_mixes(days, extras, total):
+    pool = _multiple_mixes(days, extras)
+    cooldowns = cooldown_index()
+    plan = select_plan(pool, cooldowns)
+    assert len(plan) == total and len(set(plan)) == total
+    assert plan == select_plan(tuple(reversed(pool)), cooldowns)
+    counts = validate_plan(plan, pool, cooldowns)
+    assert counts == EXPECTED | {"favorites": 20 + total - 90}
+    remaining = pool
+    for _ in range(days - 1):
+        remaining = tuple(item for item in remaining if item.identity.spotify_track_id not in plan)
+        plan = select_plan(remaining, cooldowns)
+        validate_plan(plan, remaining, cooldowns)
+
+
+def test_bonus_rejects_featured_conflict_exclusion_and_unknown_genre():
+    pool = list(_multiple_mixes(2, 3))
+    for offset in range(3):
+        item = pool[-1 - offset]
+        pool[-1 - offset] = replace(item, score=0)
+    pool[-1] = replace(pool[-1], genre="unknown")
+    for index, other in [
+        (-2, ArtistIdentity(None, "Blue October", "Z" * 22)),
+        (-3, pool[1].identity.artists[0]),
+    ]:
+        item = pool[index]
+        pool[index] = replace(
+            item, identity=replace(item.identity, artists=(*item.identity.artists, other))
+        )
+    assert len(select_plan(tuple(pool), cooldown_index())) == 90
+
+
+def test_minimum_pool_can_repeat_after_a_full_week_without_reusing_tracks_early():
+    pool = _multiple_mixes(7)
+    by_id = {item.identity.spotify_track_id: item.identity for item in pool}
+    appearances = []
+    settings = Settings()
+    for day in range(8):
+        target = TARGET + timedelta(days=day)
+        cooldowns = CooldownIndex(
+            appearances, settings, target_date=target, policy=settings.cooldowns
+        )
+        plan = select_plan(pool, cooldowns)
+        assert validate_plan(plan, pool, cooldowns) == EXPECTED
+        if day == 0:
+            first = plan
+        if day == 7:
+            assert set(plan) == set(first)
+        appearances.extend(ChaosAppearance(day + 1, target, "verified", by_id[key]) for key in plan)

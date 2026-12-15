@@ -41,6 +41,7 @@ from .playlist_daily import daily_run_key, publish_daily_plan
 from .playlist_http import PlaylistHTTP, publish_spotify_plan, recover_spotify_plan
 from .playlist_plan import (
     CATEGORY_TARGETS,
+    MAX_PLAYLIST_SIZE,
     PLAYLIST_SIZE,
     PlanError,
     demo_pool,
@@ -344,12 +345,12 @@ def parser() -> argparse.ArgumentParser:
                 history.add_argument(
                     "--artist-days",
                     type=_bounded_integer(0, 36500),
-                    help="Artist Chaos cooldown in Denver dates (configured default: 7)",
+                    help="Artist Chaos cooldown in Denver dates (configured default: 4)",
                 )
                 history.add_argument(
                     "--track-days",
                     type=_bounded_integer(0, 36500),
-                    help="Track Chaos cooldown in Denver dates (configured default: 30)",
+                    help="Track Chaos cooldown in Denver dates (configured default: 7)",
                 )
     return result
 
@@ -791,6 +792,8 @@ def _evaluate_daily_dry_run(
             result[name] = inventory[name]
         for name in (
             "eligible_primary_artist_counts",
+            "distinct_primary_artist_count",
+            "minimum_artist_shortfall",
             "unlabeled_primary_artist_counts",
             "primary_artist_shortfalls",
             "reserve_primary_artist_shortfalls",
@@ -817,17 +820,18 @@ def _evaluate_daily_dry_run(
     return result, tracks
 
 
-def _forecast_has_verified_history(args: argparse.Namespace, settings: Settings, day: date) -> bool:
+def _forecast_verified_count(args: argparse.Namespace, settings: Settings, day: date) -> int:
+    """Only skip an already journaled day when the entire saved order is accounted for."""
     journal = PublicationJournal(settings.data_dir / "daily-publication.sqlite3")
     saved = journal.load(daily_run_key(day))
-    if saved is None or len(saved.ordered_ids) != PLAYLIST_SIZE:
-        return False
+    if saved is None or not PLAYLIST_SIZE <= len(saved.ordered_ids) <= MAX_PLAYLIST_SIZE:
+        return 0
     database = args.database if args.database is not None else settings.data_dir / "history.sqlite3"
     with HistoryStore(database, settings, read_only=True) as store:
         store.initialize(allow_migration=False)
         appearances = [item for item in store.iter_chaos_appearances() if item.playlist_date == day]
-    return (
-        len(appearances) == PLAYLIST_SIZE
+    if (
+        len(set(saved.ordered_ids)) == len(saved.ordered_ids)
         and tuple(item.track.spotify_track_id for item in appearances) == saved.ordered_ids
         and all(
             item.run_status == "verified"
@@ -835,7 +839,9 @@ def _forecast_has_verified_history(args: argparse.Namespace, settings: Settings,
             and item.track.credits_verified
             for item in appearances
         )
-    )
+    ):
+        return len(appearances)
+    return 0
 
 
 def _run_daily_dry_run(args: argparse.Namespace, settings: Settings, today: date) -> int:
@@ -898,13 +904,13 @@ def _forecast_daily_runs(
             continue
         if skip_verified and not simulated and report["status"] == "ALREADY_JOURNALED":
             try:
-                recorded = _forecast_has_verified_history(args, settings, day)
+                recorded = _forecast_verified_count(args, settings, day)
             except ChaosError as error:
                 report["stop_reason"] = str(error)
             else:
                 if recorded:
                     # Later forecasts already read these real appearances from history.
-                    report["recorded_appearances"] = PLAYLIST_SIZE
+                    report["recorded_appearances"] = recorded
                     continue
                 report["stop_reason"] = "The journaled date lacks matching verified history."
         blocked_date = day.isoformat()
@@ -924,6 +930,7 @@ def _run_reserve_audit(args: argparse.Namespace, settings: Settings, today: date
             report["status"] = "PROJECTED"
     result = {
         "mode": "RESERVE_CAPACITY_AUDIT",
+        "cooldowns": asdict(settings.cooldowns),
         "status": "PROJECTED" if blocked_date is None else "BLOCKED",
         "catalog_http_attempts": 0,
         "playlist_created": False,
@@ -939,8 +946,38 @@ def _run_reserve_audit(args: argparse.Namespace, settings: Settings, today: date
     return 2 if blocked_date is not None else 0
 
 
+def _import_inbox(settings: Settings) -> dict | None:
+    """Opt in by placing extracted Spotify audio exports in the private inbox."""
+    folder = settings.data_dir / "history-inbox"
+    if not folder.is_dir():
+        return None
+    files = sorted(
+        path
+        for path in folder.iterdir()
+        if not path.is_symlink()
+        and path.is_file()
+        and path.name.casefold().startswith(("streaming_history_audio", "streaminghistory_music"))
+        and path.suffix.casefold() == ".json"
+    )
+    if not files:
+        return None
+    with HistoryStore(
+        settings.data_dir / "history.sqlite3", settings, require_existing=True
+    ) as store:
+        store.initialize(allow_migration=False)
+        report = store.import_history(parse_history_file(path, settings) for path in files)
+    return asdict(report)
+
+
 def _run_scheduled(args: argparse.Namespace, settings: Settings) -> int:
     started = denver_now()
+    inbox = None
+    if not args.preview and started >= scheduled_publish_at(playlist_date(started)):
+        try:
+            inbox = _import_inbox(settings)
+        except (HistoryError, OSError):
+            # A partial download must not invalidate the previous committed history.
+            inbox = {"status": "IMPORT_FAILED", "events_added": 0}
     base_command = [sys.executable, "-m", "spotify_chaos"]
     if args.env_file is not None:
         base_command.extend(("--env-file", str(args.env_file)))
@@ -1012,6 +1049,8 @@ def _run_scheduled(args: argparse.Namespace, settings: Settings) -> int:
         started_at=started.isoformat(timespec="seconds"),
         finished_at=denver_now().isoformat(timespec="seconds"),
     )
+    if inbox is not None:
+        report["history_inbox"] = inbox
     if not args.preview:
         logs = settings.data_dir / "scheduled-runs"
         logs.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -1069,6 +1108,9 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "mode": "OFFLINE_CHECK",
                         "version": __version__,
+                        "cooldowns": asdict(settings.cooldowns),
+                        "playlist_minimum": PLAYLIST_SIZE,
+                        "playlist_maximum": MAX_PLAYLIST_SIZE,
                         "timezone": "America/Denver",
                         "playlist_date": today.isoformat(),
                         "playlist_name": playlist_name(today),

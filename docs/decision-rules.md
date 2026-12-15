@@ -43,8 +43,8 @@ min_qualifying_days = 2
 min_recent_plays = 1
 
 [cooldowns]
-artist_days = 7
-track_days = 30
+artist_days = 4
+track_days = 7
 ```
 
 Command flags override the selected TOML values, which override built-in defaults. `[familiarity]` and `[cooldowns]` accept only their documented keys and integer ranges. Unknown keys, booleans, strings, and invalid ranges are blocked instead of silently coerced. The score formula itself is fixed.
@@ -59,8 +59,8 @@ Command flags override the selected TOML values, which override built-in default
 | `--min-plays N` | `3` | 1 through 100000 qualifying plays |
 | `--min-days N` | `2` | 1 through 36500 distinct qualifying Denver dates |
 | `--min-recent-plays N` | `1` | 1 through 100000 recent qualifying plays |
-| `--artist-days N` | `7` | 0 through 36500; zero disables this configurable window |
-| `--track-days N` | `30` | 0 through 36500; zero disables this configurable window |
+| `--artist-days N` | `4` | 0 through 36500; zero disables this configurable window |
+| `--track-days N` | `7` | 0 through 36500; zero disables this configurable window |
 | `--details` | Off | Include private identity and match details |
 | `--limit N` | `10` | 1 through 100 rows in each detailed evidence list |
 
@@ -91,7 +91,7 @@ Buckets are assigned from explicit count and day requirements, independently of 
 | `older_familiar_evidence` | Minimum plays and dates are met, with zero recent qualifying plays |
 | `familiar_below_recent_minimum` | Minimum plays and dates are met, with some recent qualifying plays below the configured recent minimum |
 
-With the default recent minimum of one, the last bucket does not occur; it becomes useful when a higher recent minimum is configured. A high numeric score cannot bypass a missing distinct-day requirement. These buckets are evidence labels, not the future playlist's favorites, rediscoveries, or discovery categories.
+With the default recent minimum of one, the last bucket does not occur; it becomes useful when a higher recent minimum is configured. A high numeric score cannot bypass a missing distinct-day requirement. The planner draws favorites from recent familiar tracks and rediscoveries from older familiar tracks. Both discovery categories use curated track IDs absent from the imported history through the cutoff.
 
 `last_any_listened` and `last_qualifying` remain separate. A recent short play can update the former without promoting qualifying recency or changing older familiar evidence. Dates after `as-of` do not contribute to the score. Current artist exclusions are reapplied before scoring.
 
@@ -99,7 +99,9 @@ With the default recent minimum of one, the last bucket does not occur; it becom
 
 Ordinary listening does not reset a Chaos cooldown. The cooldown index reads persisted playlist appearances, including every recorded run status: `planned`, `publishing`, `verified`, `partial`, `blocked`, `failed`, and `unverified`. This conservative reservation rule avoids treating an uncertain outcome as proof that nothing happened. Future recovery and reconciliation must resolve reservations explicitly.
 
-Artist and track windows use Denver date differences, rather than elapsed hours. For a configured window of `N` days, a known matching appearance is blocked while the date gap is less than `N`; the boundary at exactly `N` is allowed by that window. With default settings, an appearance dated January 1 reaches the artist boundary on January 8 and the track boundary on January 31.
+The default cooldown is **4 Denver calendar days for each credited artist** and **7 for the exact track**. If a song appears on January 1, the same artist can return with another song on January 5. The exact song can return on January 8, provided all its artists are also eligible. An explicit `[cooldowns]` setting in a file passed via `--config` overrides the corresponding default. Existing files that specify longer windows retain them.
+
+Adding a song to a mix records a playlist appearance. Only an imported listening event can add to the familiarity score. For example, a song on January 1's mix starts its cooldown even if you skip it. Listening to it for at least 30 seconds and importing that play adds evidence under the default rules, without extending the cooldown.
 
 Setting `artist_days` or `track_days` to zero disables only that configurable window. These hard rules remain active:
 
