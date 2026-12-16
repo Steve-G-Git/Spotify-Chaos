@@ -73,6 +73,9 @@ A budget of zero disables both sync and catalog requests.
 
 ## Enable the optional task
 
+The installer defaults to `private/playlist-curation.public-labeled.toml`,
+the same file used in daily setup. Pass `-Curation` if you use another file.
+
 After a successful manual pass, preview and register the task.
 
 ```powershell

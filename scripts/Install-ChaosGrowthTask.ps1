@@ -3,7 +3,7 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [ValidateNotNullOrEmpty()]
-    [string] $Curation = 'private\playlist-curation.public-index.toml',
+    [string] $Curation = 'private\playlist-curation.public-labeled.toml',
     [switch] $Uninstall
 )
 
@@ -21,13 +21,29 @@ $curationPath = if ([IO.Path]::IsPathRooted($Curation)) {
 }
 # Keep removal available if the virtual environment or curation file was deleted.
 $curationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($curationPath)
-$runnerArguments = '-m spotify_chaos playlist-grow --curation "{0}" --request-budget 10' -f $curationPath
+$runnerArgumentFormat = '-m spotify_chaos playlist-grow --curation "{0}" --request-budget 10'
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $userSid = $identity.User.Value
 $task = Get-ScheduledTask -TaskPath '\' | Where-Object TaskName -EQ $taskName
+$actions = @(if ($null -ne $task) { $task.Actions })
+
+if (-not $PSBoundParameters.ContainsKey('Curation')) {
+    # Recognize existing registrations and curation files that used the old default.
+    $legacyCurationPath = Join-Path $projectPath 'private\playlist-curation.public-index.toml'
+    $useLegacyCuration = if ($null -eq $task) {
+        (-not (Test-Path -LiteralPath $curationPath -PathType Leaf) -and
+            (Test-Path -LiteralPath $legacyCurationPath -PathType Leaf))
+    } else {
+        ($actions.Count -eq 1 -and $null -ne $actions[0].PSObject.Properties['Arguments'] -and
+            $actions[0].Arguments -ceq ($runnerArgumentFormat -f $legacyCurationPath))
+    }
+    if ($useLegacyCuration) {
+        $curationPath = $legacyCurationPath
+    }
+}
+$runnerArguments = $runnerArgumentFormat -f $curationPath
 
 if ($null -ne $task) {
-    $actions = @($task.Actions)
     $owner = $task.Principal.UserId
     # Task Scheduler may return the local account name without its computer name.
     if ($owner -eq $identity.Name.Split('\')[-1] -and $owner -ne $identity.Name) {

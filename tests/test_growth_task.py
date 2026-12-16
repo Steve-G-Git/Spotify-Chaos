@@ -17,7 +17,7 @@ def test_growth_task_install_preview_and_removal(tmp_path):
     project = tmp_path / "Music & Chaos"
     scripts = project / "scripts"
     scripts.mkdir(parents=True)
-    curation = project / "private" / "playlist-curation.public-index.toml"
+    curation = project / "private" / "playlist-curation.public-labeled.toml"
     curation.parent.mkdir()
     curation.touch()
     source = Path(__file__).resolve().parents[1] / "scripts" / "Install-ChaosGrowthTask.ps1"
@@ -42,6 +42,10 @@ def test_growth_task_install_preview_and_removal(tmp_path):
         r"""
 $ErrorActionPreference = 'Stop'
 $installer = '.\Music & Chaos\scripts\Install-ChaosGrowthTask.ps1'
+$root = (Resolve-Path '.\Music & Chaos').ProviderPath
+$defaultCuration = Join-Path $root 'private\playlist-curation.public-labeled.toml'
+$legacyCuration = Join-Path $root 'private\playlist-curation.public-index.toml'
+$global:expectedCuration = $defaultCuration
 $global:registered = $null
 $global:writes = 0
 function Get-ScheduledTask($TaskPath) {
@@ -56,8 +60,7 @@ function Register-ScheduledTask($TaskName, $TaskPath, [xml]$Xml) {
     $action = $job.Actions.Exec
     $trigger = $job.Triggers.TimeTrigger
     $root = (Resolve-Path '.\Music & Chaos').ProviderPath
-    $curation = Join-Path $root 'private\playlist-curation.public-index.toml'
-    $expected = '-m spotify_chaos playlist-grow --curation "{0}" --request-budget 10' -f $curation
+    $expected = '-m spotify_chaos playlist-grow --curation "{0}" --request-budget 10' -f $global:expectedCuration
     if ($TaskPath -ne '\' -or $TaskName -ne 'Spotify Chaos Growth' -or
         $action.Command -ne (Join-Path $root '.venv\Scripts\python.exe') -or
         $action.WorkingDirectory -ne $root -or $action.Arguments -cne $expected -or
@@ -94,6 +97,7 @@ function Expect-Failure([scriptblock]$Run, $Message) {
 $env:TEST_VERSION = '0.41.0'
 Expect-Failure { & $installer } 'Install Spotify Chaos*'
 $env:TEST_VERSION = '0.42.0'
+New-Item -ItemType File -Path $legacyCuration | Out-Null
 & $installer -WhatIf
 if ($global:writes) { throw 'Preview changed a task' }
 & $installer
@@ -113,6 +117,18 @@ $env:TEST_VERSION = 'uninstalled'
 & $installer -Uninstall
 & $installer -Uninstall
 if ($global:writes -ne 2 -or $null -ne $global:registered) { throw 'Incorrect removal' }
+
+$env:TEST_VERSION = '0.42.0'
+Remove-Item -LiteralPath $defaultCuration
+$global:expectedCuration = $legacyCuration
+& $installer
+New-Item -ItemType File -Path $defaultCuration | Out-Null
+& $installer
+Expect-Failure { & $installer -Curation $defaultCuration } 'Refusing*'
+if ($global:writes -ne 3) { throw 'Legacy task was replaced' }
+Remove-Item -LiteralPath $legacyCuration
+& $installer -Uninstall
+if ($global:writes -ne 4 -or $null -ne $global:registered) { throw 'Incorrect legacy removal' }
 """,
         encoding="utf-8",
     )
