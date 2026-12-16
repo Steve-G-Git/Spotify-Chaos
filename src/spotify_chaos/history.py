@@ -39,6 +39,7 @@ from .history_models import (
 
 SCHEMA_VERSION = 2
 APPLICATION_ID = 0x53434832
+UNREADABLE_HISTORY_DATABASE = "Cannot open local history database; check its path and permissions."
 
 _V1 = (
     """CREATE TABLE schema_migrations (
@@ -518,9 +519,7 @@ class HistoryStore:
             if self._connection is not None:
                 self._connection.close()
                 self._connection = None
-            raise HistoryError(
-                "Cannot open local history database; check its path and permissions."
-            ) from None
+            raise HistoryError(UNREADABLE_HISTORY_DATABASE) from None
         return self
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:

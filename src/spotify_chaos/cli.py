@@ -33,7 +33,7 @@ from .errors import ChaosError
 from .familiarity import score_history
 from .growth import grow
 from .growth_store import effective_curation
-from .history import HistoryStore, backup_history_database
+from .history import UNREADABLE_HISTORY_DATABASE, HistoryStore, backup_history_database
 from .history_assessment import assess_history
 from .history_import import discover_history_files, parse_history_file
 from .history_models import HistoryError
@@ -52,6 +52,7 @@ from .playlist_plan import (
 )
 from .playlist_pool import (
     MAX_HISTORY_DEPTH,
+    UNEXPECTED_CURATION_TABLES,
     UNREADABLE_CURATION_TOML,
     is_known_blocked_discovery,
     pool_entries,
@@ -70,6 +71,12 @@ _TEST_SCOPES = ("playlist-modify-private", "playlist-read-private", *_PLAYLIST_A
 _PUBLIC_SCOPES = ("playlist-modify-public", *_PLAYLIST_ACCOUNT_SCOPES)
 _TEST_RUN_KEY = "first-live-test"
 _TEST_NAME = "Spotify Chaos 2.0 Live Test"
+_SCHEDULED_SETUP_DIAGNOSTICS = (
+    MISSING_SPOTIFY_CLIENT_ID,
+    UNREADABLE_CURATION_TOML,
+    UNEXPECTED_CURATION_TABLES,
+    UNREADABLE_HISTORY_DATABASE,
+)
 _MAX_POOL_OFFSET = (
     MAX_HISTORY_DEPTH * (CATEGORY_TARGETS["favorites"] + CATEGORY_TARGETS["rediscoveries"])
     + 3 * (CATEGORY_TARGETS["adjacent_discoveries"] + CATEGORY_TARGETS["wildcards"])
@@ -1058,7 +1065,7 @@ def _run_scheduled(args: argparse.Namespace, settings: Settings) -> int:
                     failure_kind="local_error",
                     diagnostic=(
                         error
-                        if error in (MISSING_SPOTIFY_CLIENT_ID, UNREADABLE_CURATION_TOML)
+                        if error in _SCHEDULED_SETUP_DIAGNOSTICS
                         else "The Spotify Chaos subprocess could not complete a local check."
                     ),
                 )

@@ -4,7 +4,7 @@
 
 Spotify Chaos is a Python CLI that builds a daily Spotify mix from your listening history and a curated discovery pool. It combines familiar tracks, rediscoveries, and new music while rotating artists and alternating genres. The optional Windows publisher targets **4:20 a.m. Mountain Time** and verifies the saved playlist on Spotify.
 
-**Current version:** 0.42.0. You can try the planner offline with synthetic tracks. Daily publication uses local history, a curation file, and your Spotify authorization.
+**Latest release:** [v0.42.0](https://github.com/Steve-G-Git/Spotify-Chaos/releases/tag/v0.42.0). You can try the planner offline with synthetic tracks. Daily publication uses local history, a curation file, and your Spotify authorization.
 
 ## A verified Windows run
 

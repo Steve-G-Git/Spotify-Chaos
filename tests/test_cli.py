@@ -96,18 +96,29 @@ def test_scheduled_cli_uses_project_python_and_logs_verified_result(tmp_path, mo
 
 
 @pytest.mark.parametrize(
-    ("client_id", "diagnostic"),
+    ("client_id", "curation_text", "diagnostic"),
     [
-        ("", "Set SPOTIFY_CLIENT_ID in your local .env before authorizing Spotify"),
+        ("", None, "Set SPOTIFY_CLIENT_ID in your local .env before authorizing Spotify"),
         (
             "fixture-client-id",
+            None,
             "Cannot read the local curation TOML file. Check its path, permissions, and TOML syntax.",
         ),
+        (
+            "fixture-client-id",
+            "[incorrect_section]\n",
+            "Use track_genres, artist_genres, and discoveries tables.",
+        ),
+        (
+            "fixture-client-id",
+            "[discoveries]\n",
+            "Cannot open local history database; check its path and permissions.",
+        ),
     ],
-    ids=["missing-client-id", "unreadable-curation"],
+    ids=["missing-client-id", "unreadable-curation", "unknown-curation-table", "missing-history"],
 )
 def test_scheduled_cli_logs_actionable_local_setup_error(
-    tmp_path, monkeypatch, capsys, client_id, diagnostic
+    tmp_path, monkeypatch, capsys, client_id, curation_text, diagnostic
 ):
     env_file = tmp_path / ".env"
     env_file.write_text("", encoding="utf-8")
@@ -117,6 +128,9 @@ def test_scheduled_cli_logs_actionable_local_setup_error(
     monkeypatch.setenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:8765/callback")
     monkeypatch.setattr(cli, "denver_now", lambda: datetime(2026, 12, 16, 4, 20, tzinfo=DENVER))
     curation = tmp_path / "private-curation-location" / "curation.toml"
+    if curation_text is not None:
+        curation.parent.mkdir()
+        curation.write_text(curation_text, encoding="utf-8")
 
     assert (
         main(
@@ -143,6 +157,7 @@ def test_scheduled_cli_logs_actionable_local_setup_error(
     assert result["stop_reason"] == "The dry run could not complete."
     assert result["catalog_http_attempts"] == 0
     assert "private-curation-location" not in output
+    assert not (data_dir / "history.sqlite3").exists()
     log = data_dir / "scheduled-runs" / "2026-12-16.jsonl"
     assert json.loads(log.read_text(encoding="utf-8")) == result
 

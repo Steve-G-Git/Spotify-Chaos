@@ -25,6 +25,8 @@ your saved catalog authorization. If the run reports `BLOCKED`, check
 | --- | --- |
 | `diagnostic` asks for `SPOTIFY_CLIENT_ID` | [Set the client ID](windows-setup.md#3-register-your-spotify-app-if-using-catalog-commands) in the project’s `.env`. |
 | `diagnostic` says the curation TOML cannot be read | Check that `$curation` points to the [curation file you prepared](windows-setup.md#5-prepare-curation-for-daily-mixes) and review its permissions and TOML syntax. |
+| `diagnostic` lists the allowed curation tables | Compare the names of your top-level tables with the [curation template](../examples/playlist-curation.example.toml). |
+| `diagnostic` says the history database cannot be opened | Run `history-status` and check the configured data directory and database permissions. |
 | The stop reason reports a category or track shortfall | Use the eligible counts and category outcomes to find slots that need more verified tracks or genre labels. |
 
 ## Register the daily task

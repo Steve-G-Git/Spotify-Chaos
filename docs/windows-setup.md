@@ -1,5 +1,7 @@
 # Windows 11 setup and troubleshooting
 
+[New install](#1-install-and-check-locally) · [Update](#update-an-existing-git-checkout) · [Restore](backup-and-restore.md#restore-and-verify)
+
 Complete one stage at a time. These instructions use PowerShell and call the virtual environment's Python directly, so changing PowerShell's script execution policy is unnecessary.
 
 Every new PowerShell window may start in your Windows user folder. First enter the actual project folder containing `pyproject.toml`. A virtual environment created in another folder is a separate environment and will not contain this installation.
