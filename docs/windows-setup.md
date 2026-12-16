@@ -137,9 +137,30 @@ Run these commands on your Windows computer, where both the Python callback list
 
 Keep PowerShell running while completing the browser flow. Read-only authorization requests no playlist-write scopes and does not create playlists. The callback is handled automatically. Do not copy the authorization URL or callback URL into chat. Share only the final success message or safe error. When authorization finishes successfully, the local token cache is saved under `data/token.json` unless configured otherwise.
 
-A catalog response confirms read-only catalog access for this app at that time. It does not validate playlist creation permissions, the future generator, or daily scheduling.
+A catalog response confirms read-only catalog access for this app. Daily scheduling uses a separate grant for public playlist publishing.
 
 Spotify's current policy requires initial authorization again after six months, and authorization can also be revoked earlier. Run `auth` again when the application requests it. An expired refresh token cannot be fixed by repeatedly rerunning a scheduled job.
+
+## 5. Prepare curation for daily mixes
+
+Run these commands from the project folder. For an existing installation,
+set `$curation` to the file your daily task already uses.
+
+```powershell
+$curation = '.\private\playlist-curation.public-labeled.toml'
+if (-not (Test-Path -LiteralPath $curation)) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $curation) -Force | Out-Null
+    Copy-Item -LiteralPath .\examples\playlist-curation.example.toml -Destination $curation
+}
+notepad $curation
+```
+
+The template starts with empty discovery lists. Add track or artist genre
+labels and populate both discovery lists with Spotify track IDs. Use the
+[candidate pool guide](playlist-pool.md#edit-local-labels-and-seeds) to find
+IDs for your own listening history and check candidate counts. Keep the
+curation file under `private/`. Use this same file for the
+[scheduled preview and task registration](windows-daily-schedule.md).
 
 ## Troubleshooting
 
@@ -148,10 +169,10 @@ Spotify's current policy requires initial authorization again after six months, 
 | `py` or Python is missing | Reopen PowerShell after installation; verify the Python launcher and installed version |
 | `pyproject.toml` or the lock file is missing | Check `Get-Location` and `Get-ChildItem -Force -Name`; enable File Explorer filename extensions to spot an accidental name such as `pyproject.toml.toml` |
 | Import or command not found | Run the editable install from the repository root using the same `.venv` Python |
-| New history commands are missing | Confirm that the update overlaid the existing project, reinstall it, and check that `--version` reports `0.4.0` |
+| History commands are missing | Reinstall from the current checkout and verify that `--version` reports `0.42.0` |
 | History database missing | Check the project folder and the same `--database` path used during import; initialize only when deliberately creating a new database |
 | Mixed history formats blocked | Use extended or standard records per database; use a separate `--database` path for the other format |
-| Valid long titles were rejected by an earlier release | Update to `0.4.0`, which retains support for valid metadata up to 4096 characters without truncation, then retry the original export |
+| Valid long titles were rejected by an earlier release | Update to the current version and retry the original export. The importer supports metadata up to 4096 characters |
 | History profile has no recent qualifying listens | Check the selected Denver date, recent-day window, minimum duration, and current exclusions; short plays remain separate from qualifying listens |
 | History profile, assessment, or status blocks an old schema | Back up the correct existing database, then run `history-init` to migrate; read-only commands do not migrate it |
 | History backup destination already exists | Choose a new private destination filename; the backup command never overwrites existing files |

@@ -60,25 +60,25 @@ cooldowns.
 
 ## First Windows inventory
 
-After installing 0.7.0, run this stage to verify up to five catalog requests.
-This command uses your existing OAuth authorization and starts with ranked
-history candidates. Share only the default counts.
+After [Windows setup](windows-setup.md), run this from the project folder
+to spend up to five requests verifying ranked candidates. It uses your
+saved catalog authorization. The cutoff is today's Denver date and the
+target is tomorrow by default. Use your existing curation path if it differs.
 
 ```powershell
-Set-Location -LiteralPath "$env:USERPROFILE\Music\SpotifyChaos\spotify-chaos"
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-pool --as-of 2026-11-18 --target-date 2026-11-19 --request-budget 5
+$curation = '.\private\playlist-curation.public-labeled.toml'
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-pool --curation $curation --request-budget 5
 ```
 
 ## Edit local labels and seeds
 
 ```powershell
-Set-Location -LiteralPath "$env:USERPROFILE\Music\SpotifyChaos\spotify-chaos"
-Copy-Item -LiteralPath .\examples\playlist-curation.example.toml -Destination .\private\playlist-curation.toml
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-pool --curation .\private\playlist-curation.toml --as-of 2026-11-18 --target-date 2026-11-19 --details
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-pool --curation $curation --details
 ```
 
-Copy the template once and keep the details on your computer. Use the printed
-IDs to add labels, then add discovery track IDs from Spotify track URLs. Add
+Edit the [curation file you created during setup](windows-setup.md#5-prepare-curation-for-daily-mixes).
+Keep detailed output on your computer. Use the printed IDs to add labels,
+then add discovery track IDs from Spotify track URLs. Add
 extra discovery seeds so the selector has alternatives if credits collide
 or genre labels do not interleave. Spotify track URLs contain the ID after
 `/track/`, before any `?` query string.
@@ -119,14 +119,13 @@ Use the refill script to add a curated seed file while preserving existing
 labels and saving a backup of the current curation:
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\Apply-DiscoveryRefill.py .\examples\nov27-discovery-seeds.json --curation .\private\playlist-curation.public-index.toml
+.\.venv\Scripts\python.exe .\scripts\Apply-DiscoveryRefill.py .\examples\nov27-discovery-seeds.json --curation $curation
 ```
 
 ## Validate from cache only
 
 ```powershell
-Set-Location -LiteralPath "$env:USERPROFILE\Music\SpotifyChaos\spotify-chaos"
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-pool --curation .\private\playlist-curation.toml --as-of 2026-11-18 --target-date 2026-11-19 --select
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-pool --curation $curation --select
 ```
 
 `--select` requires a zero request budget and uses only fresh cache entries

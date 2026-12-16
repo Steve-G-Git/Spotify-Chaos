@@ -36,6 +36,9 @@ _HISTORY_BUCKETS = {
 }
 _DISCOVERY_CATEGORIES = ("adjacent_discoveries", "wildcards")
 _MAX_DISCOVERY_SEEDS = 4096
+UNREADABLE_CURATION_TOML = (
+    "Cannot read the local curation TOML file. Check its path, permissions, and TOML syntax."
+)
 # With depth 3 for discovery, this keeps the full pool within the selector's 1,000-entry cap.
 MAX_HISTORY_DEPTH = 18
 
@@ -55,7 +58,7 @@ def read_curation(path: Path | None) -> Curation:
         with path.open("rb") as stream:
             data = tomllib.load(stream)
     except (OSError, ValueError):
-        raise PlanError("Cannot read the local curation TOML file.") from None
+        raise PlanError(UNREADABLE_CURATION_TOML) from None
     if data.keys() - {"track_genres", "artist_genres", "discoveries"}:
         raise PlanError("Use track_genres, artist_genres, and discoveries tables.")
 

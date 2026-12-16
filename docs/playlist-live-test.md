@@ -27,8 +27,11 @@ compatibility check.
 
 ## Run once with the offline plan's dates
 
+Use the same curation file and dates as your validated offline plan. The
+dates below are examples.
+
 ```powershell
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-live-test --curation .\private\playlist-curation.toml --as-of 2026-11-18 --target-date 2026-11-19
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-live-test --curation .\private\playlist-curation.public-labeled.toml --as-of 2026-11-18 --target-date 2026-11-19
 ```
 
 The first invocation that starts publication commits the run to

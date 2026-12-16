@@ -38,10 +38,11 @@ and uses the separate Spotify authorization saved by `playlist-test-auth`.
 
 ```powershell
 $chaosPython = '.\.venv\Scripts\python.exe'
+$curation = '.\private\playlist-curation.public-labeled.toml'
 $chaosDate = ((& $chaosPython -m spotify_chaos check) | ConvertFrom-Json).playlist_date
-& $chaosPython -m spotify_chaos playlist-daily-dry-run --target-date $chaosDate --curation .\private\playlist-curation.labeled.toml --depth 3 --diversify-history
+& $chaosPython -m spotify_chaos playlist-daily-dry-run --target-date $chaosDate --curation $curation --depth 3 --diversify-history
 if ($LASTEXITCODE -eq 0) {
-    & $chaosPython -m spotify_chaos playlist-daily-publish --target-date $chaosDate --curation .\private\playlist-curation.labeled.toml --depth 3 --diversify-history
+    & $chaosPython -m spotify_chaos playlist-daily-publish --target-date $chaosDate --curation $curation --depth 3 --diversify-history
 }
 ```
 

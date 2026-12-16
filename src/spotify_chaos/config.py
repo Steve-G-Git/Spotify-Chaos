@@ -15,6 +15,7 @@ from .decision_rules import CooldownPolicy, FamiliarityPolicy
 from .errors import ConfigError
 
 DEFAULT_REDIRECT_URI = "http://127.0.0.1:8765/callback"
+MISSING_SPOTIFY_CLIENT_ID = "Set SPOTIFY_CLIENT_ID in your local .env before authorizing Spotify"
 _LOG_LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
 
 
@@ -54,7 +55,7 @@ class Settings:
 
     def validate_for_auth(self) -> None:
         if not self.client_id or self.client_id.startswith("your_"):
-            raise ConfigError("Set SPOTIFY_CLIENT_ID in your local .env before authorizing Spotify")
+            raise ConfigError(MISSING_SPOTIFY_CLIENT_ID)
         try:
             uri = urlsplit(self.redirect_uri)
             address = ipaddress.ip_address(uri.hostname or "")

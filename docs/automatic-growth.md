@@ -24,7 +24,7 @@ Check for version `0.42.0` and passing tests. The following forecast uses
 local files only and leaves them unchanged.
 
 ```powershell
-$curation = '.\private\playlist-curation.public-index.toml'
+$curation = '.\private\playlist-curation.public-labeled.toml'
 .\.venv\Scripts\python.exe -m spotify_chaos playlist-grow --curation $curation --request-budget 0
 ```
 

@@ -3,6 +3,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from spotify_chaos import cli
 from spotify_chaos.cli import main
 from spotify_chaos.clock import DENVER
@@ -91,6 +93,58 @@ def test_scheduled_cli_uses_project_python_and_logs_verified_result(tmp_path, mo
     record = tmp_path / "scheduled-runs" / f"{target}.jsonl"
     assert json.loads(record.read_text(encoding="utf-8")) == result
     assert "private stderr" not in record.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("client_id", "diagnostic"),
+    [
+        ("", "Set SPOTIFY_CLIENT_ID in your local .env before authorizing Spotify"),
+        (
+            "fixture-client-id",
+            "Cannot read the local curation TOML file. Check its path, permissions, and TOML syntax.",
+        ),
+    ],
+    ids=["missing-client-id", "unreadable-curation"],
+)
+def test_scheduled_cli_logs_actionable_local_setup_error(
+    tmp_path, monkeypatch, capsys, client_id, diagnostic
+):
+    env_file = tmp_path / ".env"
+    env_file.write_text("", encoding="utf-8")
+    data_dir = tmp_path / "data"
+    monkeypatch.setenv("CHAOS_DATA_DIR", str(data_dir))
+    monkeypatch.setenv("SPOTIFY_CLIENT_ID", client_id)
+    monkeypatch.setenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:8765/callback")
+    monkeypatch.setattr(cli, "denver_now", lambda: datetime(2026, 12, 16, 4, 20, tzinfo=DENVER))
+    curation = tmp_path / "private-curation-location" / "curation.toml"
+
+    assert (
+        main(
+            [
+                "--env-file",
+                str(env_file),
+                "playlist-scheduled-run",
+                "--curation",
+                str(curation),
+                "--request-budget",
+                "0",
+            ]
+        )
+        == 2
+    )
+    output = capsys.readouterr().out
+    result = json.loads(output)
+    assert (result["status"], result["stage"], result["failure_kind"]) == (
+        "BLOCKED",
+        "dry_run",
+        "local_error",
+    )
+    assert result["diagnostic"] == diagnostic
+    assert result["stop_reason"] == "The dry run could not complete."
+    assert result["catalog_http_attempts"] == 0
+    assert "private-curation-location" not in output
+    log = data_dir / "scheduled-runs" / "2026-12-16.jsonl"
+    assert json.loads(log.read_text(encoding="utf-8")) == result
 
 
 def test_scheduled_cli_distinguishes_catalog_process_timeout(tmp_path, monkeypatch, capsys):

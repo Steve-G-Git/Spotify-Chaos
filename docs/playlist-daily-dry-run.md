@@ -2,17 +2,17 @@
 
 The daily dry run validates a cached plan of 90 to 100 tracks for one date without making
 Spotify requests. The default target is today's date in America/Denver. The
-evidence cutoff is the preceding Denver calendar date. Run the command from
-the project directory:
+evidence cutoff is the preceding Denver calendar date. Use the curation
+file from [Windows setup](windows-setup.md#5-prepare-curation-for-daily-mixes)
+and run the command from the project directory.
 
 ```powershell
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-daily-dry-run --curation .\private\playlist-curation.toml --target-date 2026-11-19
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-daily-dry-run --curation .\private\playlist-curation.public-labeled.toml
 ```
 
-The default date applies when `--target-date` is omitted. The explicit date
-above reproduces the previously verified November 19 plan if the cache is
-still fresh. If the cache has expired, first refresh it with the existing
-read-only `playlist-pool` catalog inventory command, then run this check again.
+Use `--target-date YYYY-MM-DD` to check a particular date. If the cache has
+expired, refresh it with the read-only `playlist-pool` catalog inventory,
+then run this check again.
 
 Use `--days 2` to simulate the target date and the following Denver date. Each
 date uses evidence through the preceding Denver date. A validated first plan

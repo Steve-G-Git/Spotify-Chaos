@@ -17,6 +17,16 @@ I noticed that Task Scheduler listed 3:20 a.m. as the next run, even though I ex
 
 The installer uses two UTC triggers for daylight saving time. The runner checks the Denver clock before publishing. The logged playlist ID matched the [Dec 16 Chaos Mix](https://open.spotify.com/playlist/2bSRIxOtT0Tu6GDIEWMrBG), and a separate Spotify readback confirmed the 90 tracks. The [scheduler tests](tests/test_playlist_schedule.py) cover both the early skip and rejection of a track count that does not match the plan.
 
+### Reproduce a recovery offline
+
+The [recovery test](tests/test_publication_recovery.py#L148) simulates Spotify saving a playlist and the save response getting lost. The first run reports `PARTIAL`. On retry, the journal identifies the existing playlist and read-only requests confirm its 90 tracks and library membership. The test checks that recovery sends only read requests.
+
+After [setting up the offline demo](#run-the-demo-locally), run this in PowerShell.
+
+```powershell
+& $chaosPython -m pytest -q tests/test_publication_recovery.py::test_committed_save_with_lost_response_recovers_by_full_readback
+```
+
 ## See the offline demo
 
 This is the output of `playlist-dry-run` on a fresh checkout. It validates a synthetic mix with no Spotify account or listening export required.
@@ -80,7 +90,7 @@ See [architecture](docs/architecture.md) for the code paths and [decision rules]
 
 ## Set up daily mixes
 
-Follow [Windows setup](docs/windows-setup.md) to import your history and authorize catalog access. Then use [daily scheduling](docs/windows-daily-schedule.md) to preview with your own curation, register the publisher, and read its logs. The first live playlist test requires the owner's explicit approval. [Automatic growth](docs/automatic-growth.md) covers an optional background task for recent playback and catalog checks.
+Follow [Windows setup](docs/windows-setup.md) to import your history, authorize catalog access, and create your private curation file from the example. Then follow [daily scheduling](docs/windows-daily-schedule.md) to preview with that file, authorize public playlist publishing, register the task, and check its run log. [Automatic growth](docs/automatic-growth.md) covers an optional background task for recent playback and catalog checks.
 
 The Windows task runs on your PC. [GitHub Actions](https://github.com/Steve-G-Git/Spotify-Chaos/actions/workflows/tests.yml) runs offline tests and lint on Windows and Ubuntu with Python 3.12 and 3.13. See the [validation record](docs/validation.md) for release-specific results and Windows checks still to perform.
 

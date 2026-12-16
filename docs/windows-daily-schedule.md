@@ -2,31 +2,45 @@
 
 Spotify Chaos uses Windows Task Scheduler to attempt one public mix
 per Denver date, beginning at 04:20 America/Denver. It uses the Python virtual
-environment, listening history, curation, and Spotify authorization already
-on your PC. Run the commands below from your Spotify Chaos project folder.
-
-## Optional background collection
-
-Follow [Automatic growth](automatic-growth.md) to try one read-only pass
-or add the two-hour growth task. It uses separate recent-playback consent
-and leaves the publisher and evening warmup schedules unchanged.
+environment, listening history, curation, and Spotify authorization on
+your PC. Complete [Windows setup](windows-setup.md) first. Run the commands
+below from your project folder. If you already use a different curation
+file, set `$curation` to its path.
 
 ## Preview an unattended run
 
 ```powershell
+$curation = '.\private\playlist-curation.public-labeled.toml'
 $tomorrow = & .\.venv\Scripts\python.exe -c 'from datetime import timedelta; from spotify_chaos.clock import playlist_date; print(playlist_date() + timedelta(days=1))'
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation .\private\playlist-curation.public-labeled.toml
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation $curation
 ```
 
 The preview warms the local catalog cache in bounded batches and validates
-all 90 to 100 tracks. It leaves Spotify playlists alone. If it reports `BLOCKED`,
-the eligible counts and category outcomes show which slots need more tracks
-or genre labels. Its `--request-budget 0` option only reads the existing cache.
+all 90 to 100 tracks. It leaves Spotify playlists alone. The
+`--request-budget 0` option uses the existing catalog cache associated with
+your saved catalog authorization. If the run reports `BLOCKED`, check
+`diagnostic` and `stop_reason`.
+
+| Result | First check |
+| --- | --- |
+| `diagnostic` asks for `SPOTIFY_CLIENT_ID` | [Set the client ID](windows-setup.md#3-register-your-spotify-app-if-using-catalog-commands) in the project’s `.env`. |
+| `diagnostic` says the curation TOML cannot be read | Check that `$curation` points to the [curation file you prepared](windows-setup.md#5-prepare-curation-for-daily-mixes) and review its permissions and TOML syntax. |
+| The stop reason reports a category or track shortfall | Use the eligible counts and category outcomes to find slots that need more verified tracks or genre labels. |
 
 ## Register the daily task
 
+Once the preview reports `VALIDATED`, authorize public playlist publishing
+on the same Spotify account. Run the authorization command on first setup
+or when the existing public grant needs renewal.
+
 ```powershell
-.\scripts\Install-ChaosDailyTask.ps1
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-test-auth --public
+```
+
+Register the task with the same `$curation` used for preview.
+
+```powershell
+.\scripts\Install-ChaosDailyTask.ps1 -Curation $curation
 ```
 
 The installer uses your current Windows account. It schedules the two UTC
@@ -100,7 +114,7 @@ that is fresh at the time of the check.
 
 ```powershell
 $tomorrow = & .\.venv\Scripts\python.exe -c 'from datetime import timedelta; from spotify_chaos.clock import playlist_date; print(playlist_date() + timedelta(days=1))'
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-daily-dry-run --target-date $tomorrow --days 7 --curation .\private\playlist-curation.public-index.toml --depth 3 --history-depth 12 --diversify-history --skip-blocked-discovery-tracks --prioritize-history-by-cooldown --use-catalog-reserve
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-daily-dry-run --target-date $tomorrow --days 7 --curation $curation --depth 3 --history-depth 12 --diversify-history --skip-blocked-discovery-tracks --prioritize-history-by-cooldown --use-catalog-reserve
 ```
 
 Starting with 0.28.0, a reserve preview can warm extra choices after its
@@ -112,7 +126,7 @@ are measured per category. The normal planner checks every artist credit and
 genre sequence when it builds a full mix.
 
 ```powershell
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation .\private\playlist-curation.public-index.toml --reserve-headroom 5 --request-budget 12 --total-request-budget 32
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation $curation --reserve-headroom 5 --request-budget 12 --total-request-budget 32
 ```
 
 The reserve uses previously verified credits and known genres to prioritize
@@ -178,7 +192,7 @@ previously playable entries in the local cache and makes zero Spotify
 requests.
 
 ```powershell
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-reserve-audit --curation .\private\playlist-curation.public-index.toml --days 7
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-reserve-audit --curation $curation --days 7
 ```
 
 Each day reports `distinct_primary_artist_count` across all categories and
@@ -214,7 +228,7 @@ OAuth token. It never creates playlists. Use the same curation file and
 optional `--config` as the morning task.
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\Refill-DiscoveryReserve.py --curation .\private\playlist-curation.public-index.toml --batch-size 10 --request-budget 40
+.\.venv\Scripts\python.exe .\scripts\Refill-DiscoveryReserve.py --curation $curation --batch-size 10 --request-budget 40
 ```
 
 `WEEK_PROJECTED` means all seven dates have a plan or matching verified
@@ -235,7 +249,7 @@ for up to five spare artists per category.
 
 ```powershell
 $tomorrow = & .\.venv\Scripts\python.exe -c 'from datetime import timedelta; from spotify_chaos.clock import playlist_date; print(playlist_date() + timedelta(days=1))'
-.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation .\private\playlist-curation.public-index.toml --reserve-headroom 5 --request-budget 12 --total-request-budget 32
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation $curation --reserve-headroom 5 --request-budget 12 --total-request-budget 32
 ```
 
 For automatic reserve growth from a fresh checkout, use the supported

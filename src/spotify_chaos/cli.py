@@ -26,7 +26,7 @@ from .catalog_verification import (
     verify_candidates,
 )
 from .clock import denver_now, playlist_date, playlist_name
-from .config import Settings, load_settings
+from .config import MISSING_SPOTIFY_CLIENT_ID, Settings, load_settings
 from .cooldowns import CooldownIndex
 from .decision_models import ChaosAppearance, TrackIdentity
 from .errors import ChaosError
@@ -52,6 +52,7 @@ from .playlist_plan import (
 )
 from .playlist_pool import (
     MAX_HISTORY_DEPTH,
+    UNREADABLE_CURATION_TOML,
     is_known_blocked_discovery,
     pool_entries,
     prepare_pool,
@@ -1043,17 +1044,23 @@ def _run_scheduled(args: argparse.Namespace, settings: Settings) -> int:
             }
         if child.returncode and "error" in result:
             kind = result.get("failure_kind")
+            error = result["error"]
             if kind in ("authorization", "spotify_http", "spotify_transport"):
-                result["diagnostic"] = result["error"]
+                result["diagnostic"] = error
                 result["cache_may_have_changed"] = (
                     inventory
                     and kind != "authorization"
                     and result.get("spotify_http_status") not in (401, 403, 429)
                 )
             else:
+                # Only forward fixed local diagnostics that contain no paths or values.
                 result.update(
                     failure_kind="local_error",
-                    diagnostic="The Spotify Chaos subprocess could not complete a local check.",
+                    diagnostic=(
+                        error
+                        if error in (MISSING_SPOTIFY_CLIENT_ID, UNREADABLE_CURATION_TOML)
+                        else "The Spotify Chaos subprocess could not complete a local check."
+                    ),
                 )
         return child.returncode, result
 

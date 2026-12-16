@@ -556,12 +556,14 @@ def run_scheduled_playlist(
         }
 
     reason = dry.get("stop_reason")
-    safe_reason = (
-        reason
-        if valid_report and dry_status == "BLOCKED" and reason in _DRY_RUN_STOP_REASONS
-        else "The dry run did not validate a plan of at least 90 tracks."
-    )
-    return 2, summary | _failure_details(dry) | {
+    failure = _failure_details(dry)
+    if valid_report and dry_status == "BLOCKED" and reason in _DRY_RUN_STOP_REASONS:
+        safe_reason = reason
+    elif failure:
+        safe_reason = "The dry run could not complete."
+    else:
+        safe_reason = "The dry run did not validate a plan of at least 90 tracks."
+    return 2, summary | failure | {
         "status": "BLOCKED",
         "stage": "dry_run",
         "cache_misses": last_known_misses,
