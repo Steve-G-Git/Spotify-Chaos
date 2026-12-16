@@ -4,48 +4,37 @@ Complete one stage at a time. These instructions use PowerShell and call the vir
 
 Every new PowerShell window may start in your Windows user folder. First enter the actual project folder containing `pyproject.toml`. A virtual environment created in another folder is a separate environment and will not contain this installation.
 
-## Update a schema-2 installation to version 0.5.0
+## Update an existing Git checkout
 
-Follow the three-command installation stage and then the two-command read-only
-probe in [catalog verification](catalog-verification.md). The existing schema-2
-history database and the saved Spotify authorization can be used for the probe.
-
-## Historical instructions for upgrading to 0.4.0
-
-The `spotify-chaos-0.4.0.zip` source ZIP has a top-level `spotify-chaos/` folder and contains public source files only, including a clearly labeled synthetic example. It excludes `.env`, `data/`, `private/`, `.venv/`, tokens, databases, logs, caches, and private listening-history exports. Preserve those existing local files and folders. Close any running application process before updating.
-
-Extract the ZIP to the **parent** of your existing `spotify-chaos` directory so its public source files overlay the matching project folder. Do not extract it inside the existing folder, which would create a nested `spotify-chaos/spotify-chaos/` installation. Do not delete the existing project to apply this update.
-
-For PowerShell extraction, replace both example paths below with your actual paths before running these commands:
+Record the deployed revision and follow the [backup guide](backup-and-restore.md)
+before upgrading. From a clean checkout on `main`, fast-forward to the current
+source and reinstall with the recorded dependencies.
 
 ```powershell
-Set-Location -LiteralPath 'C:\path\to\spotify-chaos'
-$chaosUpdateArchive = 'C:\path\to\spotify-chaos-0.4.0.zip'
-Expand-Archive -LiteralPath $chaosUpdateArchive -DestinationPath (Split-Path -Parent (Get-Location).Path) -Force
-```
-
-Reinstall the updated application using its existing virtual environment:
-
-```powershell
+git pull --ff-only origin main
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.lock
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .
-```
-
-Version 0.4.0 adds familiarity evidence and conservative cooldown assessments. It requires a migration from schema version 1 to 2, with a local backup first. It keeps the 4096-character import metadata limit and existing dependencies. The update does not require recreating history or editing a valid source export. Before migration, verify the application version, dependency health, and isolated tests:
-
-```powershell
 .\.venv\Scripts\python.exe -m spotify_chaos --version
-.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m spotify_chaos check
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The application version should be `0.4.0`. Stop at an error and share the safe error or test summary. Tests use temporary data, so running them does not migrate your real history. Windows validation of the previous 0.3.0 release included 299 passing tests and two expected POSIX-permission skips; it does not establish that 0.4.0 passed on Windows. Existing authorization can remain local; updating source does not require rerunning OAuth.
+Version 0.42.0 uses history schema 2. If you are still on schema 1, follow the
+backup and migration steps below. For the optional growth grant and task, see
+[Automatic growth](automatic-growth.md).
+
+## Migrate an existing schema-1 database
+
+If you are upgrading from a ZIP-based installation, preserve the original
+project folder and its private files. Use the [backup and restore
+guide](backup-and-restore.md) to move that state into a Git checkout.
 
 ### Back up existing history before migration
 
 For an existing database, run this command before `history-init` or another writable history operation:
 
 ```powershell
-.\.venv\Scripts\python.exe -m spotify_chaos history-backup .\private\backups\history-before-0.4.0.sqlite3
+.\.venv\Scripts\python.exe -m spotify_chaos history-backup .\private\backups\history-before-schema-2.sqlite3
 ```
 
 Continue only after it reports `backup_created: true`. The backup command can validate and copy the supported old schema version 1 without migrating it. It uses SQLite's consistent backup operation, leaves the source intact, and refuses to overwrite an existing destination. If that filename is already used, choose a new private filename. Keep the backup local and out of chat, source ZIPs, and Git. Windows protection comes from the private directory's inherited NTFS permissions.
@@ -116,7 +105,7 @@ This stage works without setting up a Spotify app. From the project folder:
 .\.venv\Scripts\python.exe -m spotify_chaos history-status
 ```
 
-The default database is `data/history.sqlite3`. A new database should show schema version 2, zero listening events, and zero Chaos appearances. Existing databases must follow the backup/migration update stages above first. `spotify_access: NOT_CONTACTED` and `playlist_created: false` are expected. Follow [History imports](history-import.md) to import an existing private JSON export. Keep the export and database out of chat and Git.
+The default database is `data/history.sqlite3`. A new database should show schema version 2, zero listening events, and zero Chaos appearances. Existing databases must follow the [schema-1 migration steps](#migrate-an-existing-schema-1-database) if their history is still on schema 1. `spotify_access: NOT_CONTACTED` and `playlist_created: false` are expected. Follow [History imports](history-import.md) to import an existing private JSON export. Keep the export and database out of chat and Git.
 
 ## 3. Register your Spotify app, if using catalog commands
 

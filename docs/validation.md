@@ -2,6 +2,13 @@
 
 ## Optional background growth in version 0.42.0
 
+A fresh checkout on Linux and Python 3.12 passed lint, formatting, dependency
+checks, and 831 tests. One installer test skipped because PowerShell was
+unavailable on that machine. The synthetic CLI dry run validated 90 tracks.
+A two-event listening database restored from a `history-backup` snapshot,
+and a clone from a Git bundle passed `git fsck --full`. The source commit
+also passed the Windows and Ubuntu CI matrix on Python 3.12 and 3.13.
+
 The offline suite passed 832 tests on Linux with Python 3.12.14 and 3.13.5.
 Ruff lint, formatting and dependency checks passed. The integration tests
 use synthetic exports and mocked Spotify responses. They check separate

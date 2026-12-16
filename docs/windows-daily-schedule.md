@@ -48,7 +48,7 @@ Get-ScheduledTaskInfo -TaskName 'Spotify Chaos Daily' |
 `NextRunTime` is in Windows local time and can include the earlier UTC
 trigger. The runner evaluates the Denver time itself. Each actual invocation
 appends a summary to `data/scheduled-runs/YYYY-MM-DD.jsonl`, under the
-configured data directory. `VERIFIED` with `profile_public: true` and
+configured data directory. `VERIFIED` with `profile_public: true`, `library_saved: true`, and
 `verified_tracks` matching the planned count confirms the result. A journaled run is checked via
 the existing recovery path. Explicit upload resumption stays manual.
 
@@ -227,33 +227,20 @@ An authorization or Spotify error stops the loop. Respect quota stops.
 The scheduled runner also rechecks each refresh batch and continues through
 new candidates even when the current shortlist alone cannot cover the gap.
 
-## Warm the reserve each evening
+## Warm the reserve on demand
 
-With 0.28.0 or newer, copy the reserve task installer and runner into the
-project's `scripts` directory. Register the companion task with the same
-curation file that the morning publisher uses.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\Install-ChaosReserveTask.ps1 -Curation .\private\playlist-curation.public-index.toml
-```
-
-`Spotify Chaos Reserve Warmup` starts daily at 7:00 p.m. Windows local time
-under the signed-in user's account. It computes the next Denver date at
-runtime, previews that date, and aims for five spare artists per category
-within 32 total catalog attempts. The 4:20 a.m. publisher validates and
-publishes the next morning. The evening task can wake the laptop when Windows
-allows wake timers. A missed evening is handled by the publisher's own
-catalog refresh on its next run.
-
-Each evening result is appended to
-`data/reserve-warmups/YYYY-MM-DD.jsonl` under the configured data directory.
-The file date is the planned playlist date. Check `status`, `reserve_status`,
-and `catalog_http_attempts` after the task runs.
+Use the same curation file as the daily task. This preview targets tomorrow's
+Denver date and uses up to 32 catalog attempts to validate the mix and look
+for up to five spare artists per category.
 
 ```powershell
-Get-ScheduledTaskInfo -TaskName 'Spotify Chaos Reserve Warmup' |
-    Select-Object NextRunTime, LastRunTime, LastTaskResult
+$tomorrow = & .\.venv\Scripts\python.exe -c 'from datetime import timedelta; from spotify_chaos.clock import playlist_date; print(playlist_date() + timedelta(days=1))'
+.\.venv\Scripts\python.exe -m spotify_chaos playlist-scheduled-run --preview --target-date $tomorrow --curation .\private\playlist-curation.public-index.toml --reserve-headroom 5 --request-budget 12 --total-request-budget 32
 ```
+
+For automatic reserve growth from a fresh checkout, use the supported
+[Windows growth task](automatic-growth.md). It can coexist with an existing
+evening warmup installation.
 
 When the eligible pool is short, the runner records `BLOCKED` and publishes
 only after a later validated plan. The cache refresh checks existing

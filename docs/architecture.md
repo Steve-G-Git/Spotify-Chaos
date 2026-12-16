@@ -1,6 +1,18 @@
 # Architecture
 
-This is a staged application. Phase 1 established the local CLI and Spotify authentication/catalog boundary. Phase 2 added offline imports and SQLite storage. Version 0.3.0 began Phase 3 with a read-only history profile, and 0.4.0 adds familiarity evidence scores and conservative cooldown assessments. Verified candidate discovery, selection, publishing, independent playlist verification, and scheduling remain planned components.
+Spotify Chaos runs as a local Python CLI. Windows Task Scheduler can
+start the publisher at 04:20 America/Denver. GitHub Actions exercises the
+offline paths with synthetic data and mocked HTTP.
+
+## Daily runtime
+
+| Stage | Modules | Responsibility |
+| --- | --- | --- |
+| Listening evidence | `history_import.py`, `history.py`, `familiarity.py` | Import plays, store them in SQLite, and score familiarity using duration and recency. |
+| Candidate pool | `playlist_pool.py`, `catalog_verification.py`, `growth.py` | Combine history and discovery seeds, verify credits and availability, and refresh the reserve within request budgets. |
+| Planning | `playlist_plan.py`, `cooldowns.py` | Fill the category quotas while enforcing full-credit cooldowns and genre sequencing. |
+| Publication | `playlist_daily.py`, `publication_journal.py`, `playlist_publication.py`, `playlist_http.py` | Persist a date-keyed intent, publish, read back the exact playlist, and record appearances for subsequent cooldowns. |
+| Scheduling | `playlist_schedule.py`, `scripts/Install-ChaosDailyTask.ps1` | Gate runs on Denver time, warm a bounded catalog cache, and log a verified, skipped, blocked, or unresolved result. |
 
 ## Implemented foundation
 
@@ -8,7 +20,7 @@ Configuration loads environment variables and optional TOML without printing cre
 
 OAuth uses Authorization Code with PKCE and a callback listener on the numeric loopback address. Token caching is local and atomic. Catalog requests use a thin HTTP adapter with bounded retry behavior. A direct adapter makes Spotify's current paths and request limits visible and avoids accidentally calling a legacy client method.
 
-The CLI is the composition boundary. `check` works offline, `auth` opens the initial authorization flow, and `catalog-check` performs a read-only request using the cached or refreshed token. History commands are handled before authorization validation and never construct the authentication manager. There is no playlist-write command.
+The CLI is the composition boundary. `check` works offline, `auth` opens the initial authorization flow, and `catalog-check` performs a read-only request using the cached or refreshed token. History commands are handled before authorization validation and never construct the authentication manager. Playlist publication uses its own OAuth grant and the daily journal.
 
 ## Implemented local history
 
@@ -16,13 +28,13 @@ The CLI is the composition boundary. `check` works offline, `auth` opens the ini
 
 The default database is `CHAOS_DATA_DIR/history.sqlite3`. `history-init` creates or migrates an application database, `history-status` reports counts through a read-only connection, and `history-import` imports selected files in one transaction. Status, profiling, and assessment require the current schema version 2 and refuse missing or outdated schemas instead of creating or migrating them. Database identity and schema checks block unrelated or newer databases instead of replacing them. Schema initialization is committed separately from import data; a failed first import may leave a valid empty database.
 
-The schema stores artists, tracks, import sources, listening events, playlist identities, and Chaos appearances. Schema version 2 adds `chaos_credit_sets` and `chaos_artist_credits` for per-appearance artist-credit snapshots. Migrating legacy appearances retains their known primary artist with unverified credits, rather than inventing complete collaborators. Existing listening history and import provenance remain intact. No command generates a playlist plan or inserts a live Spotify playlist. Listening records and Chaos appearances have separate tables and counts; an appearance alone cannot add listening evidence.
+The schema stores artists, tracks, import sources, listening events, playlist identities, and Chaos appearances. Schema version 2 adds `chaos_credit_sets` and `chaos_artist_credits` for per-appearance artist-credit snapshots. Migrating legacy appearances retains their known primary artist with unverified credits, rather than inventing complete collaborators. Existing listening history and import provenance remain intact. The publisher records verified playlist appearances separately from listening events. An appearance alone cannot add listening evidence.
 
 Source hashes together with exclusion-policy hashes prevent reimporting byte-identical files under different names and the same policy. A changed optional exclusion policy permits reconsidering a source without adding stored events again. Event fingerprints use format, canonical UTC timestamp, conservative track identity, and duration; timestamp precision remains metadata. Per-file occurrence numbers prevent overlapping files from adding the same evidence repeatedly while preserving repeated identical rows within a source. The accepted multiplicity is the maximum observed across overlapping files, rather than the sum. This rule cannot recover distinctions absent from minute-precision exports.
 
 Standard timestamps are treated as UTC minutes; extended timestamps retain their supplied precision and normalize explicit offsets to UTC. Each database accepts one music format until cross-format reconciliation exists. Attempting to mix standard and extended music events rolls back the batch. Empty or skipped-only files do not choose a format. Files are parsed lazily inside the transaction, so the whole batch does not have to remain in memory; a late validation failure rolls back earlier source and event inserts in the same command.
 
-Known Spotify track IDs remain separate from unresolved artist/title identities. Unicode, case, and whitespace normalization support conservative comparisons while retaining punctuation and version labels. Distinct track IDs and remasters are not merged by guesswork. Imported metadata and Spotify URIs are not independent catalog verification. Exports can omit collaborators, so future selection and publication must fetch complete credits and reapply the hard exclusions before accepting a candidate.
+Known Spotify track IDs remain separate from unresolved artist/title identities. Unicode, case, and whitespace normalization support conservative comparisons while retaining punctuation and version labels. Distinct track IDs and remasters are not merged by guesswork. Imported metadata and Spotify URIs are not independent catalog verification. Exports can omit collaborators, so the candidate pool verifies complete credits and reapplies the hard exclusions before accepting a candidate.
 
 Imports retain raw play evidence, including valid zero-duration records. Profiling applies a duration threshold and local calendar windows; familiarity assessment adds explicit repeat/day/recent evidence scores. These are not measures of liking or completed playback. Reliable preference interpretation, recording reconciliation, and catalog availability checks remain later work.
 
