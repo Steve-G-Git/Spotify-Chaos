@@ -8,31 +8,66 @@ Spotify Chaos is a Python CLI that builds a daily Spotify mix from your listenin
 
 ## A verified Windows run
 
-When Windows Task Scheduler showed 3:20 a.m. as the next trigger, I checked the run log to see what the task actually did. The installer uses two triggers to handle daylight saving time, and the runner checks Denver time before publishing.
+I noticed that Task Scheduler listed 3:20 a.m. as the next run, even though I expected the daily mix at 4:20 a.m. I checked the task with `Get-ScheduledTaskInfo`, then read the Denver-dated log in `data/scheduled-runs/`. The task returned exit code 0, so I used the log to tell a normal skip from a successful publish.
 
-| Dec 16, 2026 (Mountain Time) | Log result |
+| Dec 16, 2026 (Mountain Time) | What the log showed |
 | --- | --- |
-| 3:20 a.m. | `SKIPPED`. The early trigger exited before doing Spotify work. |
-| 4:20 a.m. | `VERIFIED`. The runner verified all 90 tracks and confirmed the playlist was saved to my library. |
+| 3:20 a.m. | `SKIPPED`. The early trigger exited before contacting Spotify. |
+| 4:20 a.m. | `VERIFIED`. The runner verified all 90 tracks and reported `library_saved: true`. |
 
-The playlist ID in the 4:20 a.m. log matches the [Dec 16 Chaos Mix](https://open.spotify.com/playlist/2bSRIxOtT0Tu6GDIEWMrBG), where a separate Spotify readback confirmed 90 tracks. Task Scheduler's exit code alone could not tell me whether a run had skipped or published.
+The installer uses two UTC triggers for daylight saving time. The runner checks the Denver clock before publishing. The logged playlist ID matched the [Dec 16 Chaos Mix](https://open.spotify.com/playlist/2bSRIxOtT0Tu6GDIEWMrBG), and a separate Spotify readback confirmed the 90 tracks. The [scheduler tests](tests/test_playlist_schedule.py) cover both the early skip and rejection of a track count that does not match the plan.
 
-## Try it offline
+## See the offline demo
 
-Clone the repository and use Python 3.12 or 3.13, the versions covered by CI.
+This is the output of `playlist-dry-run` on a fresh checkout. It validates a synthetic mix with no Spotify account or listening export required.
+
+```json
+{
+  "mode": "SYNTHETIC_PLAYLIST_DRY_RUN",
+  "status": "VALIDATED",
+  "track_count": 90,
+  "category_counts": {
+    "favorites": 20,
+    "rediscoveries": 26,
+    "adjacent_discoveries": 35,
+    "wildcards": 9
+  },
+  "spotify_access": "NOT_CONTACTED",
+  "playlist_created": false
+}
+```
+
+## Run the demo locally
+
+Use Git and Python 3.12 or 3.13. On Windows, run this in PowerShell.
+
+```powershell
+git clone https://github.com/Steve-G-Git/Spotify-Chaos.git
+Set-Location Spotify-Chaos
+py -3.13 -m venv .venv
+$chaosPython = '.\.venv\Scripts\python.exe'
+& $chaosPython -m pip install -r requirements-dev.lock
+& $chaosPython -m pip install --no-deps -e .
+& $chaosPython -m spotify_chaos playlist-dry-run
+```
+
+Use `py -3.12` if you have Python 3.12. To run the full offline test suite, use `& $chaosPython -m pytest -q`.
+
+<details>
+<summary>Linux and macOS commands</summary>
 
 ```sh
 git clone https://github.com/Steve-G-Git/Spotify-Chaos.git
 cd Spotify-Chaos
-python -m venv .venv
+python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.lock
 .venv/bin/python -m pip install --no-deps -e .
-.venv/bin/python -m spotify_chaos check
 .venv/bin/python -m spotify_chaos playlist-dry-run
-.venv/bin/python -m pytest -q
 ```
 
-On Windows use `.\.venv\Scripts\python.exe` in place of `.venv/bin/python`. The synthetic dry run should report `VALIDATED`, at least 90 tracks, and `spotify_access: NOT_CONTACTED`. Tests use temporary data and mock Spotify responses.
+To run the full offline test suite, use `.venv/bin/python -m pytest -q`.
+
+</details>
 
 ## How it works
 
