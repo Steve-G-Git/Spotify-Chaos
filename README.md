@@ -6,6 +6,17 @@ Spotify Chaos is a Python CLI that builds a daily Spotify mix from your listenin
 
 **Current version:** 0.42.0. You can try the planner offline with synthetic tracks. Daily publication uses local history, a curation file, and your Spotify authorization.
 
+## A verified Windows run
+
+When Windows Task Scheduler showed 3:20 a.m. as the next trigger, I checked the run log to see what the task actually did. The installer uses two triggers to handle daylight saving time, and the runner checks Denver time before publishing.
+
+| Dec 16, 2026 (Mountain Time) | Log result |
+| --- | --- |
+| 3:20 a.m. | `SKIPPED`. The early trigger exited before doing Spotify work. |
+| 4:20 a.m. | `VERIFIED`. The runner verified all 90 tracks and confirmed the playlist was saved to my library. |
+
+The playlist ID in the 4:20 a.m. log matches the [Dec 16 Chaos Mix](https://open.spotify.com/playlist/2bSRIxOtT0Tu6GDIEWMrBG), where a separate Spotify readback confirmed 90 tracks. Task Scheduler's exit code alone could not tell me whether a run had skipped or published.
+
 ## Try it offline
 
 Clone the repository and use Python 3.12 or 3.13, the versions covered by CI.
